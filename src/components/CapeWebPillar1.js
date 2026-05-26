@@ -3,7 +3,6 @@ import { VideoReferenceCard } from './VideoReferenceCard';
 import ReactDOM from 'react-dom';
 import { ReadingLayout, InteractiveLayout, QuizLayout } from './CapeWebLayouts';
 import { CWButton, CWHeading, CWCard, CWInput, CWBadge, CWAlert, CWProgressBar, BookInsight } from './CapeWebUI';
-import '../styles/CapeWebBlueprint.css';
 import * as confettiModule from 'canvas-confetti';
 import { gsap } from 'gsap';
 

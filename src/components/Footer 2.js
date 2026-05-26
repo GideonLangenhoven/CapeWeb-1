@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import '../styles/Footer.css';
 
 const Footer = () => {
   const [email, setEmail] = useState('');

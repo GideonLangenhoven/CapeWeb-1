@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import './ImageCarousel.css';
 
 const ImageCarousel = ({ images }) => {
   const [isPaused, setIsPaused] = useState(false);

@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import '../styles/Hero.css';
 import Typed from 'typed.js';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -13,9 +12,12 @@ function Hero() {
   useEffect(() => {
     // Initialize Typed.js
     const typed = new Typed('.text', {
-      strings: ['sell 24/7.', 'book meetings.', 'qualify leads.', 'handle support', 'sync to CRMs'],
-      typeSpeed: 100,
-      backSpeed: 40,
+      strings: ['sell 24/7.', 'book meetings.', 'qualify leads.', 'handle support.', 'sync to CRMs.'],
+      typeSpeed: 55,
+      backSpeed: 25,
+      backDelay: 1400,
+      startDelay: 250,
+      smartBackspace: true,
       loop: true
     });
 
@@ -55,49 +57,78 @@ function Hero() {
     window.addEventListener('mousemove', handleMouseMove);
     move();
 
-    // Hover Logic
-    const handleMouseEnter = () => {
+    // Activate the gradient on hover (desktop) OR as soon as the user starts
+    // scrolling down (mobile + desktop). Once active, it stays active.
+    const activateGradient = () => {
       if (heroRef.current) heroRef.current.classList.add('gradient-active');
     };
 
+    const hero = heroRef.current;
     const leftPart = leftPartRef.current;
+    if (hero) {
+      hero.addEventListener('pointerenter', activateGradient);
+    }
     if (leftPart) {
-      leftPart.addEventListener('mouseenter', handleMouseEnter);
+      leftPart.addEventListener('mouseenter', activateGradient);
     }
 
-    // Scroll Animation
-    const scrollContainer = document.querySelector('[data-scroll-container]');
-    let scrollAnimation = null;
-    const websitesThatSpan = document.querySelector('.left-part h1 > span:first-child');
-
-    if (websitesThatSpan && scrollContainer) {
-      scrollAnimation = gsap.to(websitesThatSpan, {
-        scale: 1.1,
-        letterSpacing: '0.25em',
-        transformOrigin: 'left center',
-        scrollTrigger: {
-          trigger: '.hero-container',
-          scroller: scrollContainer,
-          start: 'top top',
-          end: 'bottom+=25% top',
-          scrub: 1,
-          markers: false
+    // Scroll trigger — any downscroll past 20px activates the gradient.
+    // Listens on both window (native) and the locomotive scroll container
+    // (smooth scroll) so it fires regardless of which scroller is driving.
+    let isActive = false;
+    const onScroll = () => {
+      if (isActive) return;
+      const scrollContainer = document.querySelector('.scroll-container');
+      const y = scrollContainer?.scrollTop || window.scrollY || window.pageYOffset || 0;
+      // Locomotive translates the container with transform; read that too.
+      let locoY = 0;
+      if (scrollContainer) {
+        const transform = window.getComputedStyle(scrollContainer).transform;
+        const match = transform && transform.match(/matrix.*\((.+)\)/);
+        if (match) {
+          const parts = match[1].split(',').map((n) => parseFloat(n));
+          locoY = Math.abs(parts[parts.length - 1] || 0);
         }
-      });
-    }
+      }
+      if (y > 20 || locoY > 20) {
+        isActive = true;
+        activateGradient();
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('wheel', onWheel);
+        window.removeEventListener('touchmove', onTouchMove);
+      }
+    };
+    const onWheel = () => onScroll();
+    const onTouchMove = () => onScroll();
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('wheel', onWheel, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
+
+    // Poll the locomotive container transform for the first 5s so we still
+    // catch the activation even if its scroll events haven't wired up.
+    const pollIntervalId = setInterval(onScroll, 120);
+    setTimeout(() => clearInterval(pollIntervalId), 5000);
+
+    let scrollAnimation = null;
 
     return () => {
       typed.destroy();
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchmove', onTouchMove);
+      clearInterval(pollIntervalId);
       cancelAnimationFrame(animationFrameId);
+      if (hero) {
+        hero.removeEventListener('pointerenter', activateGradient);
+      }
       if (leftPart) {
-        leftPart.removeEventListener('mouseenter', handleMouseEnter);
+        leftPart.removeEventListener('mouseenter', activateGradient);
       }
       if (scrollAnimation?.scrollTrigger) {
         scrollAnimation.scrollTrigger.kill();
       }
-      // Only kill triggers created in this component, not global ones
-      // ScrollTrigger.getAll().forEach(trigger => trigger.kill()); 
     };
   }, []);
 

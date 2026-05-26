@@ -1,8 +1,11 @@
 import React, { useEffect, useRef, useState, useLayoutEffect } from 'react';
+import ReactDOM from 'react-dom';
 import { useSearchParams } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import useLocomotiveScroll from '../hooks/useLocomotiveScroll';
 import useColorChange from '../hooks/useColorChange';
 import Footer from '../components/Footer';
+import { isPrerender } from '../utils/isPrerender';
 import './Resources.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -326,11 +329,9 @@ const DownloadForm = ({ article }) => {
 };
 
 const FullScreenModal = ({ article, onClose }) => {
-
-
   if (!article) return null;
 
-  return (
+  return ReactDOM.createPortal(
     <div className="article-modal-overlay" onClick={onClose}>
       <div className="article-modal-content" onClick={e => e.stopPropagation()}>
         <button className="article-modal-close" onClick={onClose}>×</button>
@@ -342,7 +343,8 @@ const FullScreenModal = ({ article, onClose }) => {
         <div className="article-modal-body" dangerouslySetInnerHTML={{ __html: article.content }} />
         <DownloadForm article={article} />
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 
@@ -741,17 +743,39 @@ function Resources() {
 
   useColorChange(scrollRef);
 
-  // Reset scroll position on mount
-  // Reset scroll position on mount
+  // Reset scroll position on mount + force the page theme to white so the
+  // hero heading is readable on first paint (otherwise the previous page's
+  // dark body color carries over and "INSIGHTS FOR GROWTH" is invisible).
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
     if (scrollRef?.current) {
       scrollRef.current.scrollTop = 0;
     }
-    // Immediate reset for locomotive scroll
-    if (locomotiveScroll?.current) {
-      locomotiveScroll.current.scrollTo(0, { duration: 0, disableLerp: true });
-    }
+    document.documentElement.classList.remove('has-scroll-smooth', 'has-scroll-init');
+    document.body.style.removeProperty('transform');
+    document.body.style.removeProperty('top');
+    document.body.style.removeProperty('position');
+
+    const root = document.documentElement;
+    root.style.setProperty('--page-bg', '#ffffff');
+    root.style.setProperty('--page-fg', '#0b0f1a');
+    document.body.style.background = '#ffffff';
+    document.body.style.color = '#0b0f1a';
+
+    // Retry once Locomotive is fully ready to avoid first-load races.
+    const resetLocomotive = () => {
+      window.scrollTo(0, 0);
+      if (locomotiveScroll?.current) {
+        locomotiveScroll.current.scrollTo(0, { duration: 0, disableLerp: true });
+        locomotiveScroll.current.update?.();
+      }
+    };
+
+    const timers = [0, 100, 250, 500, 1000].map((ms) => setTimeout(resetLocomotive, ms));
+
+    return () => {
+      timers.forEach(clearTimeout);
+    };
   }, [scrollRef, locomotiveScroll]);
 
   // Handle scroll locking when modal is open
@@ -767,17 +791,31 @@ function Resources() {
       }
       document.body.style.overflow = '';
     }
+
+    return () => {
+      document.body.style.overflow = '';
+      if (locomotiveScroll?.current) {
+        locomotiveScroll.current.start();
+      }
+    };
   }, [selectedArticle, locomotiveScroll]);
 
   useEffect(() => {
+    if (isPrerender()) return undefined;
     const scrollerEl = scrollRef?.current;
-    if (!scrollerEl || !locomotiveScroll?.current) return undefined;
+    if (!scrollerEl) return undefined;
 
     let ctx;
-    // Wait for DOM and Locomotive Scroll to be ready
-    const timer = setTimeout(() => {
+
+    const initializeRevealAnimations = () => {
+      if (!containerRef.current) return;
+
       ctx = gsap.context(() => {
-        const reveals = document.querySelectorAll('.reveal-text');
+        const reveals = containerRef.current.querySelectorAll('.reveal-text');
+
+        // Ensure elements are visible even if ScrollTrigger timing is delayed.
+        gsap.set(reveals, { opacity: 1 });
+
         reveals.forEach((el) => {
           gsap.fromTo(el,
             { y: 50, opacity: 0 },
@@ -796,25 +834,138 @@ function Resources() {
         });
 
         // Refresh ScrollTrigger after animations are set up
+        if (locomotiveScroll?.current) {
+          locomotiveScroll.current.update();
+        }
         ScrollTrigger.refresh();
       }, containerRef);
-    }, 500); // Increased delay to ensure layout is stable
+
+      if (locomotiveScroll?.current) {
+        locomotiveScroll.current.update();
+      }
+      ScrollTrigger.refresh();
+    };
+
+    // Use rAF instead of a fixed timeout to reduce first-load race conditions.
+    const rafId = requestAnimationFrame(() => {
+      initializeRevealAnimations();
+    });
+
+    // Refresh after full asset load (first visit can shift layout significantly).
+    const onWindowLoad = () => {
+      if (locomotiveScroll?.current) {
+        locomotiveScroll.current.update();
+      }
+      ScrollTrigger.refresh();
+    };
+    window.addEventListener('load', onWindowLoad);
+
+    // Recalculate when page images finish loading.
+    const images = containerRef.current?.querySelectorAll('img') || [];
+    const onImageLoad = () => {
+      if (locomotiveScroll?.current) {
+        locomotiveScroll.current.update();
+      }
+      ScrollTrigger.refresh();
+    };
+    images.forEach((img) => {
+      img.addEventListener('load', onImageLoad);
+      img.addEventListener('error', onImageLoad);
+    });
 
     return () => {
-      clearTimeout(timer);
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('load', onWindowLoad);
+      images.forEach((img) => {
+        img.removeEventListener('load', onImageLoad);
+        img.removeEventListener('error', onImageLoad);
+      });
       if (ctx) ctx.revert();
     };
   }, [scrollRef, locomotiveScroll]);
 
+  const articleListSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: ARTICLES.map((a, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'Article',
+        headline: a.title,
+        description: a.excerpt,
+        datePublished: a.date,
+        author: { '@type': 'Organization', name: 'CapeWeb' },
+        publisher: {
+          '@type': 'Organization',
+          name: 'CapeWeb',
+          logo: { '@type': 'ImageObject', url: 'https://capeweb.co.za/social-share.jpg' }
+        },
+        url: `https://capeweb.co.za/resources?article=${(a.pdfFileName || '').replace('.pdf', '')}`
+      }
+    }))
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Does CapeWeb work with businesses outside Cape Town?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes — we build and run sites for clients across South Africa and remote internationally. The studio is based at 301 Long Street, Cape Town, but most engagements are run remotely over WhatsApp, email and video calls.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'How much does a custom website from CapeWeb cost?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Starter sites begin at R15,000 once-off. Custom builds (Shopify, complex React or Next.js apps, integrations) typically start at R45,000. Care plans for hosting and ongoing improvements start at R1,500 per month.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'How long does a typical CapeWeb project take?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'A focused starter site is delivered in 2–3 weeks. A custom build with integrations, automation and copywriting usually runs 4–8 weeks. We work in sprints with weekly check-ins.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'Can CapeWeb run our Google and Meta ads?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. We run Google Search, Performance Max and Meta (Facebook + Instagram) campaigns, with conversion tracking wired through GA4 and Meta CAPI. Minimum recommended ad spend is R5,000 per month per channel.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'How do I get in touch?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'WhatsApp +27 71 614 5061 is the fastest way. You can also email info@capeweb.co.za or book a free 30-minute discovery call at https://calendly.com/capeweb/discovery-call.'
+        }
+      }
+    ]
+  };
+
   return (
     <div className="expand-page" data-scroll-container ref={scrollRef}>
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(articleListSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+      </Helmet>
       <div ref={containerRef}>
 
         {/* 1. HERO SECTION (WHITE) */}
         <section className="section-white" data-scroll-section style={{ position: 'relative', overflow: 'hidden', paddingBottom: 0 }} data-bgcolor="#ffffff" data-textcolor="#0b0f1a">
           <div className="expand-label">Knowledge Base</div>
-          <div className="hero-content-wrapper" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div>
+          <div className="hero-content-wrapper resources-hero">
+            <div className="resources-hero__text">
               <h1 className="expand-title-hero reveal-text">
                 INSIGHTS FOR<br />
                 GROWTH.
@@ -823,7 +974,7 @@ function Resources() {
                 Strategies, tactics, and guides to help you scale your business in the digital age.
               </p>
             </div>
-            <div className="hero-canvas-container">
+            <div className="hero-canvas-container resources-hero__canvas">
               <CanvasAnimation />
             </div>
           </div>

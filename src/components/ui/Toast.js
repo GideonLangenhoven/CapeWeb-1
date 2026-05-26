@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { CheckCircleIcon, XCircleIcon, InformationCircleIcon, ExclamationTriangleIcon, XMarkIcon } from '@heroicons/react/24/solid';
-import './Toast.css';
 
 /**
  * Toast Component

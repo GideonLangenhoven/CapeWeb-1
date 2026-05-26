@@ -501,7 +501,7 @@
    RESPONSIVE BREAKPOINTS
    ========================================== */
 
-@media (min-width: 992px) {
+@media (min-width: 1081px) {
   .navbar-expand-custom {
     flex-flow: row nowrap;
     justify-content: flex-start;

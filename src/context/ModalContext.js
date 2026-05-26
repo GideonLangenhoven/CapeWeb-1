@@ -1,4 +1,4 @@
-import React, { createContext, useState, useCallback, useContext } from 'react';
+import { createContext, useState, useCallback, useContext } from 'react';
 
 // 1. Create the context
 export const ModalContext = createContext();

@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useContext } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import '../styles/Header.css';
 import { ThemeContext } from '../App';
 
 // SVG Icon for Sun (Light Mode)

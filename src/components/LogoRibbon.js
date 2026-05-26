@@ -1,6 +1,5 @@
 import React from 'react';
 import { homeData } from '../data';
-import '../styles/LogoRibbon.css';
 
 const LogoRibbon = () => {
   return (

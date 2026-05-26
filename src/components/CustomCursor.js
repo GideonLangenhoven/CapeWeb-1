@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useRef } from 'react';
-import './CustomCursor.css';
 
 const CustomCursor = () => {
   const followerRef = useRef(null);

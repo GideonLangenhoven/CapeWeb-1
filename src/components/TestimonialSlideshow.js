@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from 'react';
 import { homeData } from '../data';
-import '../styles/TestimonialSlideshow.css';
 
 const TestimonialSlideshow = () => {
   const [currentIndex, setCurrentIndex] = useState(0);

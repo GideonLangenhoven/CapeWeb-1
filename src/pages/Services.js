@@ -5,7 +5,6 @@ import useColorChange from '../hooks/useColorChange';
 import Footer from '../components/Footer';
 import ScrollStackedCards from '../components/ScrollStackedCards';
 import SEO from '../components/SEO';
-import './Services.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -23,18 +22,30 @@ function Services() {
   // Activate color transitions with native mode
   useColorChange(scrollRef, true);
 
-  // Reset scroll on mount
+  // Reset scroll on mount AND force the page theme to white so the hero
+  // text is readable on first paint — without this, the body keeps whatever
+  // dark color the previous page left behind until the next ScrollTrigger
+  // fires, which on mobile means dark-on-dark for ~half a second.
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
+    const body = document.body;
+    const root = document.documentElement;
+    root.style.setProperty('--page-bg', '#ffffff');
+    root.style.setProperty('--page-fg', '#0b0f1a');
+    body.style.background = '#ffffff';
+    body.style.color = '#0b0f1a';
   }, []);
 
   useEffect(() => {
     // START: Fix for 'not always allowing scroll'
-    // Ensure the document allows scrolling since we are in native mode (smooth=false)
+    // Ensure the document allows scrolling since we are in native mode (smooth=false).
+    // IMPORTANT: use overflow-x:`clip`, NOT `hidden`. `hidden` silently
+    // promotes overflow-y to `auto`, turning <body> into a scroll container,
+    // which breaks `position: sticky` on the ScrollStackedCards.
     const unlockScroll = () => {
       document.body.style.overflow = '';
       document.documentElement.style.overflow = '';
-      document.body.style.overflowX = 'hidden'; // Keep X hidden
+      document.body.style.overflowX = 'clip';
     };
     unlockScroll();
 
@@ -350,9 +361,9 @@ function Services() {
       <div ref={containerRef}>
 
         {/* 1. HERO SECTION (WHITE) */}
-        <section className="section-white" data-scroll-section>
+        <section className="section-white" data-scroll-section data-bgcolor="#ffffff" data-textcolor="#0b0f1a" style={{ backgroundColor: '#ffffff' }}>
           <div className="expand-label">Our Expertise</div>
-          <h1 className="expand-title-hero reveal-text">
+          <h1 className="expand-title-hero reveal-text" style={{ color: '#0b0f1a' }}>
             WE BUILD MEANINGFUL<br />
             CUSTOMER EXPERIENCES.
           </h1>

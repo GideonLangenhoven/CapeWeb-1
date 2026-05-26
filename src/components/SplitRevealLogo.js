@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import './SplitRevealLogo.css';
 
 const SplitRevealLogo = () => {
   const logoRef = useRef(null);
@@ -34,11 +33,17 @@ const SplitRevealLogo = () => {
     };
   }, [isHovered, services.length]);
 
+  const supportsHover = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
   const handleMouseEnter = () => {
+    if (!supportsHover()) return;
     setIsHovered(true);
   };
 
   const handleMouseLeave = () => {
+    if (!supportsHover()) return;
     setIsHovered(false);
   };
 

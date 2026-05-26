@@ -6,7 +6,6 @@ import About from './pages/About';
 import Services from './pages/Services';
 import Pricing from './pages/Pricing';
 import Resources from './pages/Resources';
-import Gallery from './pages/Gallery';
 import Work from './pages/Work';
 import Contact from './pages/Contact';
 import Intake from './pages/Intake';
@@ -15,11 +14,12 @@ import ComponentLibrary from './pages/ComponentLibrary';
 import Learn from './pages/Learn';
 import './styles/main.css';
 import './styles/monochrome.css';
-import './styles/CapeWebDesignSystem.css'; // Phase 6 Design System
+import './styles/CapeWebDesignSystem.css';
+import './styles/mobile-fixes.css';
 import { ModalProvider } from './context/ModalContext';
 import Modal from './components/Modal'; // Import our new universal modal
-import useVoiceflowWidget from './hooks/useVoiceflowWidget'; // Import the Voiceflow widget hook
 import ScrollToTop from './components/ScrollToTop'; // Import ScrollToTop
+import WhatsAppButton from './components/WhatsAppButton';
 import ScrollToTopButton from './components/ScrollToTopButton'; // Import ScrollToTopButton
 import CustomCursor from './components/CustomCursor'; // Import custom cursor
 import ErrorBoundary from './components/shared/ErrorBoundary';
@@ -27,8 +27,6 @@ import CookieConsent from './components/shared/CookieConsent';
 
 // Main App component
 function App() {
-  // Initialize Voiceflow widget
-  useVoiceflowWidget();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -42,7 +40,6 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
-          <Route path="/gallery" element={<Gallery />} />
           <Route path="/work" element={<Work />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/learn" element={<Learn />} />
@@ -56,6 +53,7 @@ function App() {
       </main>
       <Modal />
       <ScrollToTopButton />
+      <WhatsAppButton />
       <CookieConsent />
     </div>
   );

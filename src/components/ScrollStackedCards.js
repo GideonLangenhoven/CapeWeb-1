@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react';
 import { useModal } from '../context/ModalContext';
-import '../styles/ScrollStackedCards.css';
 
 const servicesData = [
   {

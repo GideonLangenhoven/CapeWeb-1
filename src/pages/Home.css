@@ -319,7 +319,7 @@ h3 {
   background: #000;
   color: #fff;
   padding: 0.4rem 0.8rem;
-  font-size: clamp(0.65rem, 0.6vw + 0.35rem, 0.95rem);
+  font-size: clamp(0.4875rem, 0.45vw + 0.2625rem, 0.7125rem);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -327,7 +327,7 @@ h3 {
 }
 
 .keyhole-headline {
-  font-size: clamp(2rem, 3.8vw + 1rem, 4.5rem);
+  font-size: clamp(1.125rem, 2.1375vw + 0.5625rem, 2.53125rem);
   font-weight: 700;
   line-height: 1.1;
   margin: 0;
@@ -340,7 +340,7 @@ h3 {
 }
 
 .keyhole-body {
-  font-size: clamp(1rem, 1.2vw + 0.4rem, 1.4rem);
+  font-size: clamp(0.75rem, 0.9vw + 0.3rem, 1.05rem);
   line-height: 1.6;
   max-width: 600px;
   color: #1f2937;
@@ -555,6 +555,11 @@ h3 {
 
 #plan .plan-headline {
   position: relative;
+  font-size: clamp(1.95rem, 4.65vw + 0.225rem, 3.375rem);
+}
+
+#plan .subhead {
+  font-size: clamp(0.84375rem, 0.675vw + 0.675rem, 1.0125rem);
 }
 
 #plan .hover-video-trigger {
@@ -681,6 +686,7 @@ h3 {
 #plan .tfx-line {
   width: 100%;
   /* Ensure full width for reveal effect */
+  font-size: clamp(1.05rem, 4.4625vw, 3.15rem);
 }
 
 #prod-slider {
@@ -826,6 +832,16 @@ h3 {
   font-size: 1.35rem;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
+}
+
+.project-card--hide-active-text:not([active]) .project-card__title {
+  color: #fff;
+}
+
+.project-card--hide-active-text[active] .project-card__title,
+.project-card--hide-active-text[active] .project-card__desc,
+.project-card--hide-active-text[active] .project-card__btn {
+  display: none;
 }
 
 .project-card__thumb,

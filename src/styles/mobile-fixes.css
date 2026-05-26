@@ -1,0 +1,1647 @@
+/* Mobile stabilization overrides loaded after main.css.
+   Keeps desktop unchanged while fixing small-screen layout and text visibility. */
+
+/* Universal horizontal overflow guard — applies at every viewport.
+   Defends against any stray 100vw / negative margin / off-canvas absolute. */
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+video,
+svg:not([width]):not([class*='icon']) {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1080px) {
+  .app-shell,
+  .app-main {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+}
+
+@media (max-width: 991px) {
+  /* Use `overflow-x: clip` (not `hidden`) so we don't accidentally turn
+     these elements into scroll containers, which would break any
+     descendant with `position: sticky`. */
+  html,
+  body,
+  #root,
+  .app-shell,
+  .app-main {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .scroll-container {
+    overflow: visible;
+  }
+
+  .scroll-section,
+  [data-scroll-section] {
+    min-height: auto;
+    padding: clamp(3rem, 9vh, 4.5rem) 0;
+  }
+
+  .section-inner,
+  .container-tight {
+    width: 100%;
+    padding-inline: clamp(1rem, 4vw, 1.4rem);
+  }
+
+  .display-hero,
+  .display-xl,
+  .display-lg,
+  .subhead,
+  .keyhole-headline,
+  .keyhole-body,
+  .project-card__title,
+  .t-quote {
+    overflow-wrap: anywhere;
+  }
+
+  .hero-container {
+    min-height: 100svh;
+    min-height: 100dvh;
+    padding: calc(env(safe-area-inset-top) + 4.75rem) 1rem 1.5rem;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .hero-content,
+  .left-part {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-content {
+    min-height: calc(100svh - 8.25rem);
+    min-height: calc(100dvh - 8.25rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .left-part {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    width: min(92vw, 26rem);
+    margin-inline: auto !important;
+  }
+
+  .left-part h1 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: clamp(2rem, 11vw, 3.3rem);
+    line-height: 1.05;
+    text-align: center;
+  }
+
+  .left-part h1 > span:first-child {
+    white-space: normal;
+  }
+
+  .text {
+    min-height: 1.4em;
+  }
+
+  .cta-buttons {
+    width: 100%;
+  }
+
+  .cta-buttons .btn {
+    width: min(100%, 26rem);
+    justify-content: center;
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .section-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+  }
+
+  .section-top .cta-slide {
+    width: 100%;
+    margin-right: 0;
+    text-align: center;
+  }
+
+  .keyhole-section {
+    min-height: auto;
+    overflow: visible;
+    padding-top: 0.65rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+
+  .keyhole-section__figure {
+    height: min(18svh, 140px);
+  }
+
+  .keyhole,
+  .arrow {
+    display: none;
+  }
+
+  .keyhole-section__content {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    opacity: 1;
+    clip-path: none;
+    padding: 0.25rem;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  .keyhole-content-wrapper {
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 1.1rem 0.95rem;
+    border: 0;
+    gap: 0.75rem;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+  }
+
+  .keyhole-body {
+    margin-inline: auto;
+  }
+
+  #plan .section-inner,
+  #testimonials .section-inner,
+  #ai-guide .section-inner {
+    padding-inline: 1rem;
+  }
+
+  #prod-slider .wrap {
+    padding: 0 1rem;
+    gap: 1rem;
+  }
+
+  #prod-slider .head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  #prod-slider .head h2 {
+    width: 100%;
+    text-align: left;
+    font-size: clamp(1.75rem, 7vw, 2.5rem);
+  }
+
+  #prod-slider .controls {
+    position: static;
+    align-self: flex-start;
+    margin-top: 0;
+  }
+
+  #prod-slider .slider {
+    overflow-x: auto;
+    overflow-y: hidden;
+    justify-content: flex-start;
+    padding-bottom: 0.4rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #prod-slider .track {
+    width: max-content;
+    min-width: 100%;
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .project-card,
+  .project-card[active] {
+    flex: 0 0 min(84vw, 360px);
+    height: auto;
+    min-height: 23rem;
+    transform: none;
+  }
+
+  .project-card__content,
+  .project-card[active] .project-card__content {
+    position: relative;
+    inset: auto;
+    background: linear-gradient(transparent 0%, rgba(0, 0, 0, 0.82) 65%);
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .project-card__title,
+  .project-card[active] .project-card__title {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: clamp(1.25rem, 5vw, 1.65rem);
+  }
+
+  .project-card__thumb,
+  .project-card__desc,
+  .project-card__btn {
+    display: block;
+  }
+
+  .project-card__thumb {
+    width: 100%;
+    height: 140px;
+    border-radius: 0.6rem;
+  }
+
+  .project-card__desc {
+    max-width: none;
+  }
+
+  .t-wrap {
+    padding: 1.25rem;
+    border-radius: 18px;
+  }
+
+  .t-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "slider slider"
+      "prev next";
+    gap: 0.8rem;
+  }
+
+  .t-slider {
+    max-width: 100%;
+  }
+
+  .t-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+  }
+
+  .t-btn[data-slide="next"] {
+    justify-self: end;
+  }
+
+  .t-btn:not([data-slide="next"]) {
+    justify-self: start;
+  }
+
+  .logo-carousel .wrap {
+    padding-inline: 1rem;
+  }
+
+  .logo-carousel .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+    gap: 2rem;
+  }
+
+  .logo-carousel ul {
+    gap: 2rem;
+  }
+
+  .logo-carousel .logo-item {
+    min-width: auto;
+    font-size: 1rem;
+  }
+
+  #yt-hero .header {
+    height: min(62svh, 430px);
+  }
+
+  .video-modal__stage {
+    width: min(96vw, 960px);
+  }
+
+  .video-modal__close {
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 2;
+  }
+
+  /* Mobile rhythm system: reduce vertical dead space and tighten flow. */
+  .scroll-section,
+  [data-scroll-section],
+  .section-white,
+  .section-black {
+    padding-block: clamp(2rem, 6.2vh, 3.25rem) !important;
+  }
+
+  .expand-page [data-scroll-section] {
+    padding-inline: clamp(1rem, 4vw, 1.4rem);
+  }
+
+  .expand-page .expand-label {
+    margin-bottom: 0.45rem;
+    letter-spacing: 0.08em;
+    font-size: 0.72rem;
+  }
+
+  .expand-page .expand-title-hero,
+  .expand-page .display-lg,
+  .expand-page .display-xl {
+    margin-bottom: 0.65rem;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+
+  .expand-page .expand-text-lg,
+  .expand-page .subhead {
+    margin-top: 0.5rem !important;
+    line-height: 1.5;
+    max-width: 32ch;
+  }
+
+  .article-grid,
+  .resources-3d-grid {
+    gap: 0.9rem;
+  }
+
+  .article-card,
+  .resource-3d-container {
+    border-radius: 18px;
+  }
+
+  .resources-heading-container {
+    margin-bottom: 0.9rem;
+  }
+
+  .newsletter-box {
+    padding: 1.15rem !important;
+    border-radius: 18px !important;
+  }
+
+  /* Mobile-only gallery redesign */
+  .gallery-mobile-shell {
+    min-height: 100svh;
+    min-height: 100dvh;
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(78, 197, 255, 0.35) 0%, rgba(78, 197, 255, 0) 58%),
+      radial-gradient(140% 120% at 0% 100%, rgba(124, 220, 255, 0.34) 0%, rgba(124, 220, 255, 0) 60%),
+      linear-gradient(180deg, #f5fbff 0%, #e8f4ff 46%, #e2f0ff 100%);
+    color: #102743;
+    padding: clamp(1rem, 4vw, 1.25rem);
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  }
+
+  .gallery-mobile-hero {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.4rem 0.15rem 0.9rem;
+  }
+
+  .gallery-mobile-eyebrow {
+    margin: 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(18, 59, 98, 0.8);
+  }
+
+  .gallery-mobile-hero h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 8.2vw, 2.5rem);
+    line-height: 1.03;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    color: #0f2b4a;
+  }
+
+  .gallery-mobile-subtitle {
+    margin: 0;
+    font-size: 0.97rem;
+    line-height: 1.55;
+    color: rgba(28, 65, 101, 0.9);
+  }
+
+  .gallery-mobile-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .gallery-mobile-chips span {
+    border: 1px solid rgba(87, 145, 204, 0.3);
+    background: rgba(248, 253, 255, 0.76);
+    color: rgba(25, 67, 108, 0.95);
+    border-radius: 999px;
+    padding: 0.34rem 0.68rem;
+    font-size: 0.73rem;
+    letter-spacing: 0.02em;
+  }
+
+  .gallery-mobile-rail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(80%, 86%);
+    gap: 0.8rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding: 0.35rem 0.15rem 0.25rem;
+    margin-bottom: 1.1rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pinch-zoom;
+  }
+
+  .gallery-mobile-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gallery-mobile-card {
+    position: relative;
+    border: 1px solid rgba(101, 157, 212, 0.34);
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 66svh;
+    scroll-snap-align: center;
+    background: #f3f9ff;
+    box-shadow: 0 16px 34px rgba(63, 114, 164, 0.22);
+  }
+
+  .gallery-mobile-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .gallery-mobile-card__overlay {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 0.9rem;
+    background: linear-gradient(to top, rgba(8, 24, 41, 0.82), rgba(8, 24, 41, 0.25) 72%, rgba(8, 24, 41, 0));
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .gallery-mobile-card__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.73rem;
+    letter-spacing: 0.05em;
+    color: rgba(194, 222, 255, 0.9);
+    text-transform: uppercase;
+  }
+
+  .gallery-mobile-card h2 {
+    margin: 0;
+    font-size: 1.18rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .gallery-mobile-card p {
+    margin: 0;
+    font-size: 0.89rem;
+    line-height: 1.48;
+    color: rgba(228, 241, 255, 0.9);
+  }
+
+  .gallery-mobile-grid {
+    margin-top: 0.4rem;
+    display: grid;
+    gap: 0.72rem;
+  }
+
+  .gallery-mobile-grid__header h2 {
+    margin: 0 0 0.3rem;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+
+  .gallery-mobile-grid__header p {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: rgba(33, 77, 118, 0.82);
+  }
+
+  .gallery-mobile-grid__items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.62rem;
+  }
+
+  .gallery-mobile-grid__item {
+    border: 1px solid rgba(114, 169, 224, 0.32);
+    background: rgba(247, 252, 255, 0.92);
+    border-radius: 14px;
+    padding: 0.35rem;
+    min-height: 44px;
+    text-align: left;
+    display: grid;
+    gap: 0.42rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .gallery-mobile-grid__item img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+  }
+
+  .gallery-mobile-grid__item span {
+    font-size: 0.79rem;
+    line-height: 1.35;
+    color: rgba(20, 61, 98, 0.92);
+    padding-inline: 0.1rem;
+  }
+
+  .gallery-mobile-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 7, 15, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: max(0.8rem, env(safe-area-inset-top)) 0.6rem max(0.9rem, env(safe-area-inset-bottom));
+    z-index: 1200;
+    display: grid;
+    align-items: end;
+    overscroll-behavior: contain;
+  }
+
+  .gallery-mobile-lightbox__sheet {
+    position: relative;
+    background: #0a1322;
+    border: 1px solid rgba(166, 210, 255, 0.24);
+    border-radius: 20px;
+    overflow: hidden;
+    max-height: 92svh;
+    max-height: 92dvh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+
+  .gallery-mobile-lightbox__close {
+    position: absolute;
+    right: 0.95rem;
+    top: 0.95rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgba(170, 214, 255, 0.26);
+    background: rgba(5, 15, 28, 0.75);
+    color: #eff7ff;
+    font-size: 1.45rem;
+    line-height: 1;
+    z-index: 1;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .gallery-mobile-lightbox__sheet img {
+    width: 100%;
+    max-height: 52svh;
+    object-fit: cover;
+    display: block;
+  }
+
+  .gallery-mobile-lightbox__content {
+    padding: 0.86rem 0.9rem 0.95rem;
+    overflow: auto;
+    display: grid;
+    gap: 0.55rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .gallery-mobile-lightbox__meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(191, 223, 255, 0.9);
+  }
+
+  .gallery-mobile-lightbox__content h3 {
+    margin: 0;
+    font-size: 1.22rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .gallery-mobile-lightbox__content p {
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.5;
+    color: rgba(230, 241, 255, 0.9);
+  }
+
+  .gallery-mobile-lightbox__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin-top: 0.15rem;
+  }
+
+  .gallery-mobile-lightbox__actions button {
+    border: 1px solid rgba(160, 205, 255, 0.3);
+    background: linear-gradient(180deg, rgba(20, 49, 86, 0.85), rgba(13, 34, 60, 0.9));
+    color: #f5faff;
+    border-radius: 12px;
+    padding: 0.62rem 0.7rem;
+    min-height: 44px;
+    font-size: 0.84rem;
+    letter-spacing: 0.02em;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* iPhone Safari calibration */
+  @supports (-webkit-touch-callout: none) {
+    .gallery-mobile-shell {
+      padding-top: max(1rem, env(safe-area-inset-top));
+      padding-bottom: max(1.3rem, env(safe-area-inset-bottom));
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .gallery-mobile-rail {
+      scroll-snap-stop: always;
+      padding-bottom: 0.4rem;
+    }
+
+    .gallery-mobile-card {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .gallery-mobile-lightbox {
+      padding-left: max(0.6rem, env(safe-area-inset-left));
+      padding-right: max(0.6rem, env(safe-area-inset-right));
+    }
+
+    .gallery-mobile-lightbox__actions button,
+    .gallery-mobile-lightbox__close,
+    .gallery-mobile-grid__item {
+      cursor: pointer;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .fullscreen-btn {
+    display: none;
+  }
+
+  #fluid-mask {
+    margin-bottom: clamp(2rem, 8vh, 4rem);
+    padding-inline: 1rem !important;
+    overflow: hidden;
+  }
+
+  #fluid-mask .section-inner {
+    padding-inline: 0 !important;
+    width: 100% !important;
+    max-width: 100%;
+  }
+
+  .fluid-inner {
+    width: 100% !important;
+    max-width: 100%;
+    margin-inline: 0 !important;
+    aspect-ratio: 4 / 3;
+    max-height: none;
+  }
+
+  .fluid-inner svg.text-cut text {
+    font-size: 140px;
+    letter-spacing: 2px;
+  }
+}
+
+/* =========================================================================
+   LAUNCH-DAY MOBILE FIXES (touch-pointer / ≤768px only)
+   Desktop is untouched. Everything below is mobile-scoped.
+   ========================================================================= */
+
+/* Hide the custom magnetic cursor on touch devices — no mouse to follow */
+@media (hover: none) and (pointer: coarse) {
+  #follower,
+  .custom-cursor,
+  .cursor-follower,
+  .cursor-dot,
+  .magnetic-cursor {
+    display: none !important;
+  }
+  /* Make sure body cursor revert kicks in */
+  html, body {
+    cursor: auto !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  #follower,
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* Floating buttons — proper mobile spacing, no overlap, above content */
+@media (max-width: 768px) {
+  .wa-floating-btn {
+    bottom: 1rem !important;
+    right: 1rem !important;
+    width: 48px !important;
+    height: 48px !important;
+    z-index: 9998 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  .scroll-to-top-btn,
+  .scroll-top-btn,
+  #scrollToTop {
+    bottom: 4.5rem !important;
+    right: 1rem !important;
+    z-index: 9997 !important;
+  }
+}
+
+/* Header logo: cap at ~120px on mobile so it stops eating header width */
+@media (max-width: 768px) {
+  .split-logo-container {
+    width: 120px !important;
+    height: 32px !important;
+  }
+  .panel span,
+  .split-logo-container .panel span {
+    font-size: 12px !important;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* SplitRevealLogo — keep STATIC on mobile / touch devices. Lock both panels
+   to their closed positions and hide the inner cycling text, so the logo
+   never animates open even if hover events fire. */
+@media (hover: none), (pointer: coarse), (max-width: 1024px) {
+  .logo-split-reveal,
+  .logo-split-reveal.opened {
+    pointer-events: none;
+  }
+  .logo-split-reveal .panel-left,
+  .logo-split-reveal.opened .panel-left {
+    transform: none !important;
+    transition: none !important;
+  }
+  .logo-split-reveal .panel-right,
+  .logo-split-reveal.opened .panel-right {
+    transform: none !important;
+    transition: none !important;
+  }
+  .logo-split-reveal .inner-content,
+  .logo-split-reveal.opened .inner-content {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .logo-split-reveal .inner-text,
+  .logo-split-reveal .inner-text.active {
+    opacity: 0 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .split-logo-container a,
+  .split-logo-container {
+    pointer-events: auto;
+  }
+}
+
+/* Resources page — ensure Footer's white background wins on its wrapper section.
+   The page wraps Footer in a section with data-bgcolor='#0b0f1a' which sometimes
+   bleeds onto Footer2's white surface via inline styles. Force the white bg back. */
+.expand-page .footer-section .footer2,
+.expand-page section[data-bgcolor='#0b0f1a'] .footer2 {
+  background: #ffffff !important;
+  color: #0b0f1a !important;
+}
+
+.expand-page .footer-section .footer2 *,
+.expand-page section[data-bgcolor='#0b0f1a'] .footer2 *:not(svg):not(path) {
+  color: inherit;
+}
+
+.expand-page .footer-section .footer2 .footer2__heading,
+.expand-page .footer-section .footer2 .footer2__link,
+.expand-page .footer-section .footer2 a,
+.expand-page .footer-section .footer2 span,
+.expand-page .footer-section .footer2 p {
+  color: #0b0f1a !important;
+}
+
+/* =========================================================================
+   MOBILE NAV — modern redesign
+   Full-screen overlay, dark glass effect, big sleek typography, smooth
+   slide-in animation, brand accent, generous spacing, staggered links.
+   ========================================================================= */
+@media (max-width: 1080px) {
+  /* Body scroll lock when menu open */
+  html.menu-open,
+  body.menu-open {
+    overflow: hidden !important;
+  }
+
+  /* Backdrop overlay */
+  .mobile-nav__overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(11, 15, 26, 0.6) !important;
+    backdrop-filter: blur(8px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(8px) saturate(140%) !important;
+    z-index: 10002 !important;
+    animation: cw-mobile-fade 0.3s ease both;
+  }
+
+  /* The menu panel itself */
+  .mobile-nav {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    height: 100vh;
+    z-index: 10003 !important;
+    background:
+      radial-gradient(120% 80% at 90% -10%, rgba(229, 71, 66, 0.18) 0%, transparent 55%),
+      radial-gradient(100% 70% at -10% 110%, rgba(5, 223, 215, 0.12) 0%, transparent 60%),
+      linear-gradient(180deg, #0b0f1a 0%, #0a0d18 100%) !important;
+    color: #ffffff;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 !important;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.32s cubic-bezier(.2,.8,.2,1),
+                transform 0.32s cubic-bezier(.2,.8,.2,1);
+    /* Stay invisible to taps when closed */
+    visibility: hidden;
+  }
+
+  .mobile-nav.mobile-nav--open {
+    pointer-events: auto;
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+  }
+
+  /* Inner content layout */
+  .mobile-nav .mobile-nav__inner,
+  .mobile-nav__inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: calc(72px + env(safe-area-inset-top, 0px)) clamp(1.5rem, 6vw, 2.25rem) calc(1.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    min-height: 100dvh;
+    min-height: 100vh;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2rem;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-sizing: border-box;
+  }
+
+  /* Eyebrow label above the nav list */
+  .mobile-nav__inner::before {
+    content: 'Menu';
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Primary nav list */
+  .mobile-nav ul {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    width: 100%;
+    counter-reset: nav;
+  }
+
+  .mobile-nav li {
+    counter-increment: nav;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.32s ease, transform 0.32s ease;
+  }
+
+  /* Stagger reveal once the menu is open */
+  .mobile-nav.mobile-nav--open li:nth-child(1) { transition-delay: 0.05s; }
+  .mobile-nav.mobile-nav--open li:nth-child(2) { transition-delay: 0.10s; }
+  .mobile-nav.mobile-nav--open li:nth-child(3) { transition-delay: 0.15s; }
+  .mobile-nav.mobile-nav--open li:nth-child(4) { transition-delay: 0.20s; }
+  .mobile-nav.mobile-nav--open li:nth-child(5) { transition-delay: 0.25s; }
+  .mobile-nav.mobile-nav--open li {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .mobile-nav li a,
+  .mobile-nav .nav-link,
+  .mobile-nav a:not(.btn) {
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 1rem;
+    padding: 1.1rem 0 !important;
+    color: #ffffff !important;
+    font-size: clamp(1.65rem, 6.5vw, 2.1rem) !important;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-decoration: none !important;
+    min-height: 56px;
+    position: relative;
+    transition: color 0.2s ease, transform 0.25s ease, padding-left 0.25s ease;
+    background: transparent !important;
+    border-radius: 0 !important;
+  }
+
+  /* Small numeric prefix on the left */
+  .mobile-nav li a::before {
+    content: counter(nav, decimal-leading-zero);
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: rgba(229, 71, 66, 0.9);
+    margin-right: 0.85rem;
+    align-self: center;
+    transition: color 0.2s ease;
+  }
+
+  /* Trailing arrow on the right */
+  .mobile-nav li a::after {
+    content: '→';
+    margin-left: auto;
+    font-size: 0.95em;
+    color: rgba(255, 255, 255, 0.35);
+    transform: translateX(0);
+    transition: transform 0.25s ease, color 0.2s ease;
+  }
+
+  .mobile-nav li a:hover,
+  .mobile-nav li a:active {
+    color: #ffffff !important;
+    padding-left: 0.4rem !important;
+  }
+
+  .mobile-nav li a:hover::after,
+  .mobile-nav li a:active::after {
+    transform: translateX(6px);
+    color: #ffffff;
+  }
+
+  /* Active route — accent color + filled arrow */
+  .mobile-nav li.is-active a {
+    color: #ffffff !important;
+  }
+  .mobile-nav li.is-active a::before {
+    color: #E54742;
+  }
+  .mobile-nav li.is-active a::after {
+    content: '●';
+    color: #E54742;
+    font-size: 0.45em;
+    align-self: center;
+  }
+
+  /* Secondary "More" details */
+  .mobile-nav__more {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 0.5rem;
+  }
+  .mobile-nav__more summary {
+    cursor: pointer;
+    padding: 0.85rem 0;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    list-style: none;
+  }
+  .mobile-nav__more summary::-webkit-details-marker { display: none; }
+  .mobile-nav__more summary::after {
+    content: '+';
+    float: right;
+    font-size: 1.1rem;
+    transition: transform 0.2s ease;
+  }
+  .mobile-nav__more[open] summary::after {
+    content: '−';
+  }
+
+  /* CTA stack at the bottom — auto-spaces from nav above */
+  .mobile-nav__cta {
+    margin-top: auto !important;
+    padding-top: 1.5rem;
+    display: flex !important;
+    flex-direction: column;
+    gap: 0.65rem !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .mobile-nav__cta .btn,
+  .mobile-nav__cta a {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1.25rem !important;
+    border-radius: 999px !important;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em;
+    text-decoration: none !important;
+    min-height: 52px;
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+  .mobile-nav__cta .btn-primary {
+    background: #E54742 !important;
+    color: #ffffff !important;
+    box-shadow: 0 10px 24px rgba(229, 71, 66, 0.35);
+  }
+  .mobile-nav__cta .btn-primary:hover,
+  .mobile-nav__cta .btn-primary:active {
+    transform: translateY(-1px);
+    background: #d33f3a !important;
+  }
+  .mobile-nav__cta .btn-ghost {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+  .mobile-nav__cta .btn-ghost:hover,
+  .mobile-nav__cta .btn-ghost:active {
+    background: rgba(255, 255, 255, 0.12) !important;
+  }
+
+  /* Brand mark in the top of the open menu */
+  .mobile-nav::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background: linear-gradient(180deg, rgba(11, 15, 26, 0.92), transparent);
+    pointer-events: none;
+  }
+
+  /* Hamburger above the open menu */
+  .navbar-toggler {
+    position: relative;
+    z-index: 10005 !important;
+    background: rgba(11, 15, 26, 0.6) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .navbar-toggler--open {
+    background: rgba(229, 71, 66, 0.15) !important;
+    border-color: rgba(229, 71, 66, 0.35) !important;
+  }
+  .navbar-toggler--open span {
+    background: #ffffff !important;
+  }
+
+  /* Don't let parent scroll containers clip the fixed overlay */
+  .has-scroll-smooth .mobile-nav,
+  .has-scroll-smooth .mobile-nav__overlay {
+    position: fixed !important;
+  }
+}
+
+@keyframes cw-mobile-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Respect reduced motion — drop the stagger and slide */
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav,
+  .mobile-nav li,
+  .mobile-nav__overlay {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Card titles with span fragments — restore spacing on mobile where the spans
+   currently butt up against each other (e.g. "INSIGHTS FORGROWTH"). */
+@media (max-width: 768px) {
+  .poster-text,
+  .resources-heading,
+  .article-card__title,
+  .project-card__title {
+    word-spacing: 0.15em;
+  }
+  .poster-text span,
+  .resources-heading span {
+    margin-left: 0;
+  }
+  .poster-text br + span::before,
+  .resources-heading br + span::before {
+    content: '';
+  }
+  /* When spans aren't separated by <br>, give them a leading space */
+  .poster-text > span + span,
+  .resources-heading > span + span {
+    margin-left: 0.3em;
+  }
+}
+
+/* Tighten section padding on mobile across the board.
+   Excludes .footer-section so the footer can span edge-to-edge. */
+@media (max-width: 640px) {
+  .scroll-section:not(.footer-section),
+  [data-scroll-section]:not(.footer-section),
+  .section-white,
+  .section-black {
+    padding-block: clamp(1.5rem, 5vh, 2.5rem) !important;
+    padding-inline: clamp(1rem, 4vw, 1.25rem) !important;
+  }
+  .section-inner,
+  .container-tight {
+    padding-inline: 0 !important;
+  }
+  .card,
+  .article-card,
+  .resource-card,
+  .service-card,
+  .plan-card {
+    padding: clamp(1.25rem, 4vw, 1.75rem) !important;
+  }
+}
+
+/* Footer — full-bleed white surface, no side gutters, on mobile */
+@media (max-width: 768px) {
+  .footer-section {
+    padding: 0 !important;
+    background: #ffffff !important;
+    width: 100%;
+  }
+  .footer2 {
+    width: 100%;
+    background: #ffffff !important;
+  }
+  .footer2__inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-inline: clamp(1.25rem, 5vw, 1.75rem);
+    box-sizing: border-box;
+  }
+  .footer2__top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+  .footer2__grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem;
+  }
+  .footer2__input {
+    width: 100%;
+    max-width: 100%;
+  }
+  .footer2__input input {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+}
+
+/* Header height + sticky offset on mobile */
+@media (max-width: 768px) {
+  .app-header,
+  .site-header {
+    min-height: 56px;
+  }
+  .app-main {
+    padding-top: 0;
+  }
+}
+
+/* Bigger tap targets for testimonial nav, carousel arrows, dot pagers */
+@media (max-width: 768px) {
+  .t-btn,
+  .carousel-arrow,
+  .swiper-button-prev,
+  .swiper-button-next,
+  .testimonial-nav button {
+    width: 48px !important;
+    height: 48px !important;
+    background: rgba(0, 0, 0, 0.55) !important;
+    color: #fff !important;
+    border-radius: 50%;
+    backdrop-filter: blur(6px);
+  }
+}
+
+/* Prevent huge empty bands by collapsing scroll-pinned sections with no
+   mobile fallback. If a section has only desktop-only content, hide it. */
+@media (max-width: 768px) {
+  .desktop-only,
+  [data-desktop-only],
+  .swap-stack-section:empty,
+  .scroll-pinned:empty {
+    display: none !important;
+  }
+}
+
+/* Body min font size — never under 15px on mobile */
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+  p,
+  li,
+  .body-copy {
+    font-size: max(15px, 1rem);
+    line-height: 1.55;
+  }
+}
+
+/* Soften ultra-tight letter-spacing on big mobile headings */
+@media (max-width: 768px) {
+  h1, h2, .display-hero, .display-xl, .display-lg {
+    letter-spacing: -0.02em !important;
+  }
+}
+
+/* Marquee should still loop on mobile (don't display: none) */
+@media (max-width: 768px) {
+  .logo-marquee,
+  .brand-marquee,
+  [class*='marquee'] {
+    overflow: hidden;
+  }
+  .logo-marquee__track,
+  .brand-marquee__track {
+    animation-play-state: running !important;
+  }
+}
+
+/* Contact page LightBulb — give the bulb a real, draggable presence on
+   mobile (not just a tiny decoration). On desktop the existing main.css
+   rule positions it absolutely far to the right; we override that with
+   an em-relative anchor so it always sits next to the title text. */
+
+/* Desktop + tablet: bulb hangs to the right of the heading wrapper.
+   `inline-block` + `max-content` keeps the wrapper's width hugging the
+   heading text so right: <negative em> lands just past the right edge. */
+.contact-hero-title-wrap {
+  position: relative;
+  display: inline-block;
+  width: max-content;
+  max-width: 100%;
+}
+.contact-hero-title-wrap .expand-title-hero {
+  margin: 0;
+}
+.contact-page .toggle-scene,
+.contact-hero-title-wrap .toggle-scene {
+  position: absolute !important;
+  top: -1.2rem !important;
+  right: clamp(-9rem, -8vw, -5rem) !important;
+  height: clamp(11rem, 16vw, 15rem) !important;
+  width: auto !important;
+  z-index: 100;
+  pointer-events: auto;
+  overflow: visible !important;
+  touch-action: none;
+}
+
+/* Mobile: switch to a flex row — heading on the left, bulb on the right
+   at a full visual scale so the cord is genuinely pullable and the bulb
+   reads like the desktop one. */
+@media (max-width: 768px) {
+  .contact-page .section-white {
+    overflow: visible !important;
+  }
+  .contact-hero-title-wrap {
+    display: flex !important;
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .contact-hero-title-wrap .expand-title-hero {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: clamp(1.7rem, 7.5vw, 2.6rem) !important;
+    line-height: 1.05 !important;
+  }
+  .contact-page .toggle-scene,
+  .contact-hero-title-wrap .toggle-scene {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    height: 220px !important;
+    width: auto !important;
+    flex: 0 0 auto;
+    margin-top: -1rem !important;
+    margin-right: -0.25rem !important;
+    z-index: 100;
+    pointer-events: auto !important;
+    touch-action: none;
+  }
+  /* Make the SVG hit-spot circle a comfortable touch target on mobile by
+     enlarging via CSS — the SVG has overflow: visible so this is safe. */
+  .toggle-scene__hit-spot {
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .contact-page .toggle-scene,
+  .contact-hero-title-wrap .toggle-scene {
+    height: 190px !important;
+  }
+  .contact-hero-title-wrap .expand-title-hero {
+    font-size: clamp(1.45rem, 6.5vw, 2rem) !important;
+  }
+}
+
+/* Keyhole section on mobile — the desktop scroll-driven reveal doesn't
+   translate well; hide the white placeholder figure and the clip-path
+   overlay, paint the section pink directly, and put the content in flow. */
+@media (max-width: 768px) {
+  .keyhole-section {
+    background: var(--color-pink, #F35588);
+    min-height: 0 !important;
+    /* +25% vertical breathing room */
+    padding: clamp(3.1rem, 10vh, 5rem) 1.25rem !important;
+    overflow: visible !important;
+  }
+  .keyhole-section__figure,
+  .keyhole-section .keyhole,
+  .keyhole-section .arrow {
+    display: none !important;
+  }
+  .keyhole-section__content {
+    position: static !important;
+    inset: auto !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+  }
+  .keyhole-content-wrapper {
+    padding: 0 !important;
+    border: none !important;
+    align-items: flex-start !important;
+    gap: 1.6rem !important;       /* was 1rem — +60% inner spacing */
+    max-width: 100% !important;
+  }
+  .keyhole-label {
+    margin-bottom: 0.8rem !important;   /* was 0.5rem */
+  }
+  .keyhole-headline {
+    font-size: clamp(1.6rem, 7vw, 2.2rem) !important;
+    line-height: 1.15 !important;        /* slightly looser */
+  }
+  .keyhole-body {
+    font-size: 0.95rem !important;
+    line-height: 1.65 !important;        /* +6% line height */
+    max-width: 100% !important;
+    margin-top: 1rem !important;         /* was 0.5rem */
+  }
+}
+
+/* Services page ScrollStackedCards — RESTORE the desktop sticky-stack
+   behavior on mobile (the existing rule at main.css set `height: auto`
+   which breaks `position: sticky`, so cards just stacked normally). */
+@media (max-width: 768px) {
+  .stacked-sections-container {
+    width: 92% !important;
+    padding: 0 0 8vh !important;
+  }
+  .stacked-section-card {
+    position: sticky !important;
+    height: clamp(520px, 78vh, 680px) !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-radius: 22px !important;
+  }
+  .stacked-card-content {
+    padding: 1.5rem 1.25rem !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start !important;
+    gap: 0.75rem !important;
+    height: 100% !important;
+  }
+  .stacked-card-content h2 {
+    font-size: clamp(1.85rem, 7vw, 2.5rem) !important;
+    line-height: 1.05 !important;
+    margin: 0 !important;
+  }
+  .card-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.6rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  .card-body {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+  .card-description p {
+    font-size: 0.95rem !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+  }
+  .card-services-list {
+    gap: 0.45rem !important;
+  }
+  .service-item {
+    padding: 0.6rem 0.85rem !important;
+    font-size: 0.9rem !important;
+  }
+  .card-cta {
+    padding: 0.55rem 1rem !important;
+    font-size: 0.8rem !important;
+  }
+  .card-accent {
+    font-size: 0.78rem !important;
+    padding: 0.35rem 0.7rem !important;
+  }
+}
+
+/* Plan section .tfx-line — reveal on BOTH hover and click. Desktop hovers
+   trigger via CSS `:hover`; click (any device) triggers via the JS-added
+   `.tfx-line--revealed` class. Second click on a revealed line follows
+   the Link to the matching services card (handled in Home.js). */
+@media (max-width: 768px) {
+  .tfx-line {
+    color: #1f2937 !important;
+    background-size: 0% 100% !important;
+    transition: background-size 0.5s cubic-bezier(.16,.84,.36,1) !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tfx-line > span {
+    clip-path: polygon(0 50%, 100% 50%, 100% 50%, 0 50%) !important;
+    transition: clip-path 0.5s cubic-bezier(.16,.84,.36,1) !important;
+  }
+  .tfx-line:hover,
+  .tfx-line.tfx-line--revealed {
+    background-size: 100% 100% !important;
+  }
+  .tfx-line:hover > span,
+  .tfx-line.tfx-line--revealed > span {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%) !important;
+  }
+}
+
+/* Plan section (#plan) — collapse the 60vh reserved space on mobile so the
+   list of services sits directly under the subhead. Desktop unchanged. */
+@media (max-width: 768px) {
+  #plan {
+    min-height: auto !important;
+    /* +25% vertical breathing room around the whole plan section */
+    padding-block: clamp(2.5rem, 7vh, 3.75rem) !important;
+  }
+  #plan .plan-textfx .fx-wrap,
+  .plan-textfx .fx-wrap {
+    min-height: 0 !important;
+    justify-content: flex-start !important;
+    gap: 0.85rem !important;     /* was 0.6rem — +40% between items */
+    padding: 0 !important;
+  }
+  #plan .plan-textfx,
+  .plan-textfx {
+    margin-top: 1.75rem !important;   /* was 1.25rem — +40% gap from subhead */
+  }
+  #plan .tfx-line,
+  .tfx-line {
+    font-size: clamp(1.1rem, 5.5vw, 1.6rem) !important;
+    padding: 0.6em 0 !important;       /* was 0.45em — +33% taller rows */
+    line-height: 1.2 !important;
+  }
+  #plan .plan-content {
+    width: 100% !important;
+    gap: 0.75rem;
+  }
+  #plan .plan-headline {
+    margin-bottom: 0.5rem !important;
+  }
+  #plan .subhead {
+    margin-bottom: 0.75rem !important;
+  }
+}
+
+/* Resources page on mobile —
+   1. The articles section uses inline `marginTop: -20vh` for a desktop
+      overlap effect. On mobile this slides the dark "LATEST ARTICLES"
+      block UP over the "INSIGHTS FOR GROWTH." heading. Cancel it.
+   2. Force the hero section's white background so the heading is readable
+      even before any scroll-trigger fires. */
+@media (max-width: 768px) {
+  .resources-page .section-black[style*='-20vh'],
+  .expand-page .section-black[style*='-20vh'] {
+    margin-top: 0 !important;
+  }
+  .expand-page .section-white:first-of-type {
+    background: #ffffff !important;
+    color: #0b0f1a !important;
+    padding-top: clamp(2rem, 6vh, 3rem) !important;
+    padding-bottom: clamp(1.5rem, 4vh, 2.5rem) !important;
+  }
+  .expand-page .section-white:first-of-type .expand-title-hero,
+  .expand-page .section-white:first-of-type .expand-text-lg {
+    color: #0b0f1a !important;
+  }
+  /* Give the Latest Articles label space below the hero */
+  .article-grid__label {
+    margin-top: 0 !important;
+    margin-bottom: 1.25rem !important;
+  }
+}
+
+/* Resources hero: side-by-side on desktop, stacked on mobile */
+.resources-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+@media (max-width: 768px) {
+  .resources-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+  .resources-hero__text {
+    width: 100%;
+    max-width: 100%;
+  }
+  /* Drop the wavy canvas animation on mobile — it eats vertical space and
+     doesn't read well at small sizes. Desktop keeps it. */
+  .resources-hero__canvas,
+  .hero-canvas-container,
+  .resources-hero canvas {
+    display: none !important;
+  }
+  .resources-hero .expand-title-hero {
+    font-size: clamp(2rem, 11vw, 3.4rem);
+    line-height: 1.02;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Hero typed cursor: small breathing room + don't break mid-word visually */
+@media (max-width: 768px) {
+  .typed-cursor {
+    margin-left: 2px;
+    padding-right: 4px;
+  }
+  .hero-headline,
+  .hero-content .text {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

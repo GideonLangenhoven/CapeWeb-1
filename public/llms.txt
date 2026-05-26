@@ -1,0 +1,49 @@
+# CapeWeb
+
+> CapeWeb is a Cape Town–based web design and digital marketing studio that builds high-performance websites, automates lead capture, and runs SEO + paid campaigns for South African businesses.
+
+## Business
+
+- Name: CapeWeb Digital Solutions
+- Location: 301 Long Street, Cape Town, Western Cape, South Africa
+- Phone: +27 71 614 5061
+- WhatsApp: https://wa.me/27716145061
+- Email: info@capeweb.co.za
+- Website: https://capeweb.co.za
+- Service area: Cape Town, Western Cape, and remote across South Africa
+- Founded: 2024
+- Languages: English, Afrikaans
+
+## Services
+
+- Custom web development (React, Next.js, Shopify)
+- Local SEO and Cape Town–focused organic search
+- Google Ads and Meta Ads campaign management
+- Conversion-rate optimisation for Shopify stores
+- AI agents and chat automation (WhatsApp, web)
+- Care plans (hosting, monitoring, ongoing improvements)
+
+## Pricing
+
+- Discovery call: free, 30 minutes — https://calendly.com/capeweb/discovery-call
+- Starter site: from R15,000 once-off
+- Custom builds: from R45,000 once-off
+- Care plans: from R1,500 / month
+
+## Clients
+
+- Nurturing Growth (https://nurturing-growth.co.za) — coaching
+- Sol-Power (https://sol-power.co.za) — solar installation
+- Cape Kayak Adventures (https://kayak.co.za) — kayak tours
+- Aonyx Marine (https://aonyxmarine.co.za) — marine biology tours
+- BookingTours (https://bookingtours.co.za) — tour-operator booking platform
+
+## Resources
+
+- Blog & guides: https://capeweb.co.za/resources
+- Sitemap: https://capeweb.co.za/sitemap.xml
+- Privacy: https://capeweb.co.za/privacy
+
+## Contact
+
+The fastest way to reach a human is WhatsApp: +27 71 614 5061. Average reply time during business hours (Mon–Fri 09:00–17:00 SAST) is under 30 minutes.

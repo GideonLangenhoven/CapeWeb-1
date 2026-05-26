@@ -16,7 +16,6 @@ import {
   MagnifyingGlassIcon,
   InboxIcon
 } from '@heroicons/react/24/solid';
-import './ComponentLibrary.css';
 
 /**
  * Component Library Page

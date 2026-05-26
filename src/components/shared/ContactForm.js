@@ -4,7 +4,6 @@ import Textarea from '../ui/Textarea';
 import Select from '../ui/Select';
 import Button from '../ui/Button';
 import { PaperAirplaneIcon } from '@heroicons/react/24/solid';
-import './ContactForm.css';
 
 /**
  * ContactForm Component

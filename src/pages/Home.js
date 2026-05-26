@@ -6,51 +6,73 @@ import SEO from '../components/SEO';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SafeLocomotiveScroll } from '../hooks/useLocomotiveScroll';
+import { isPrerender } from '../utils/isPrerender';
 import './Home.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const LOGO_ITEMS = ['FACEBOOK', 'DISNEY', 'AIRBNB', 'APPLE', 'SPARK', 'SAMSUNG', 'QUORA', 'SASS'];
+const CLIENT_SITES = [
+  { domain: 'nurturing-growth.co.za', name: 'Nurturing Growth' },
+  { domain: 'sol-power.co.za', name: 'Sol-Power' },
+  { domain: 'kayak.co.za', name: 'Kayak' },
+  { domain: 'aonyxmarine.co.za', name: 'Aonyx Marine' },
+  { domain: 'bookingtours.co.za', name: 'BookingTours' }
+];
+
+const screenshot = (domain, w = 1600) => `https://image.thum.io/get/width/${w}/crop/1000/noanimate/https://${domain}`;
+const logoUrl = (domain) => `https://www.google.com/s2/favicons?domain=${domain}&sz=256`;
+
+const LOGO_ITEMS = CLIENT_SITES.map(({ domain, name }) => ({
+  name,
+  src: logoUrl(domain)
+}));
 
 const PRODUCT_CARDS = [
   {
-    title: 'E-commerce Stores',
-    description: 'Blazing speed, conversion UX, social proof on autopilot.',
-    bg: 'https://cdn-front.freepik.com/home/anon-rvmp/professionals/designers.webp',
-    thumb: 'https://cdn-front.freepik.com/home/anon-rvmp/professionals/img-designer.webp?w=480'
+    title: 'Nurturing Growth',
+    description: 'Coaching and personal development — helping people grow with intention.',
+    bg: '/images/screenshots/nurturing-growth.png',
+    thumb: '/images/screenshots/nurturing-growth.png',
+    url: 'https://nurturing-growth.co.za'
   },
   {
-    title: 'Service Businesses',
-    description: 'Rank locally, book online, automate replies.',
-    bg: 'https://cdn-front.freepik.com/home/anon-rvmp/professionals/marketers.webp',
-    thumb: 'https://cdn-front.freepik.com/home/anon-rvmp/professionals/img-marketer.webp?w=480'
+    title: 'Sol-Power',
+    description: 'Solar energy specialists — solar solutions for South African homes and businesses.',
+    bg: '/images/screenshots/sol-power.png',
+    thumb: '/images/screenshots/sol-power.png',
+    hideActiveText: true,
+    url: 'https://sol-power.co.za'
   },
   {
-    title: 'Content Creators',
-    description: 'Grow subscribers with SEO-driven content engines.',
-    bg: 'https://cdn-front.freepik.com/home/anon-rvmp/professionals/filmmakers.webp',
-    thumb: 'https://cdn-front.freepik.com/home/anon-rvmp/professionals/img-film.webp?w=480'
+    title: 'Kayak',
+    description: 'South African kayaking — tours, gear, and the wild waters of the Cape.',
+    bg: '/images/screenshots/kayak.png',
+    thumb: '/images/screenshots/kayak.png',
+    hideActiveText: true,
+    url: 'https://kayak.co.za'
   },
   {
-    title: 'SaaS Companies',
-    description: 'Explain value clearly. Convert trials into revenue.',
-    bg: 'https://cdn-front.freepik.com/home/anon-rvmp/professionals/content-creators.webp',
-    thumb: 'https://cdn-front.freepik.com/home/anon-rvmp/professionals/img-content.webp?w=480'
+    title: 'Aonyx Marine',
+    description: 'Marine engineering and small-craft expertise on the Cape coastline.',
+    bg: '/images/screenshots/aonyx.jpg',
+    thumb: '/images/screenshots/aonyx.jpg',
+    hideActiveText: true,
+    url: 'https://aonyx-50836.web.app/'
   },
   {
-    title: 'Agencies',
-    description: 'Portfolio sites that sell the next project.',
-    bg: 'https://cdn-front.freepik.com/home/anon-rvmp/professionals/art-directors.webp',
-    thumb: 'https://cdn-front.freepik.com/home/anon-rvmp/professionals/img-art.webp?w=480'
+    title: 'BookingTours',
+    description: 'Tour operators booking platform — discover, book, and run unforgettable tours.',
+    bg: '/images/screenshots/bookingtours.png',
+    thumb: '/images/screenshots/bookingtours.png',
+    url: 'https://bookingtours.co.za'
   }
 ];
 
 const REVIEWS = [
-  { name: 'Alice', role: 'Founder', avatar: 'https://i.pravatar.cc/150?img=23', review: 'Monthly leads up 3× within 8 weeks. Pages are lightning fast.' },
-  { name: 'Bob', role: 'Architect', avatar: 'https://i.pravatar.cc/150?img=13', review: 'Clear process, great comms, and the results keep compounding.' },
-  { name: 'Charlie', role: 'COO', avatar: 'https://i.pravatar.cc/150?img=8', review: 'Automation cut follow-up time by 90%. Our team loves it.' },
-  { name: 'Diana', role: 'Product Manager', avatar: 'https://i.pravatar.cc/150?img=41', review: 'The site explains our value. Trial-to-paid rate jumped 42%.' },
-  { name: 'Ethan', role: 'Software Engineer', avatar: 'https://i.pravatar.cc/150?img=57', review: "Best Core Web Vitals we've ever had. SEO actually sticks." }
+  { name: 'Alicia Pieterse', role: 'Founder & Deep Coach, Nurturing Growth', avatar: 'https://i.pravatar.cc/150?img=5', review: "Coaching is a quiet, personal thing — and after twenty years of doing this work, the site finally sounds like me. People arrive already knowing whether the Enneagram or deep-coaching path is theirs. That's rare." },
+  { name: 'Sol-Power Team', role: 'Sol-Power, Cape Town', avatar: 'https://i.pravatar.cc/150?img=12', review: "We install solar in real Cape weather, not in a brochure. The site explains load-shedding, panels and inverters in plain language — and the quote requests now come from people who already know what they want." },
+  { name: 'Kirshia Govender', role: 'Marine Biologist & Guide, Aonyx Marine', avatar: 'https://i.pravatar.cc/150?img=49', review: "Our trips are biologist-led, not stock-photo cruises. The site treats the work that way — the species, the science, the small boats — so guests arrive already curious instead of needing to be sold to." },
+  { name: 'BookingTours Team', role: 'BookingTours, Cape Town', avatar: 'https://i.pravatar.cc/150?img=33', review: "BookingTours started inside a working tour business, not in a boardroom. It connects the messy real world of phone calls, weather changes, payment links, walk-ins, waivers and trip photos into one calm operating system. Built from real operations." }
 ];
 
 const PLAN_LINES = [
@@ -225,11 +247,17 @@ function Home() {
   }, []);
 
   useEffect(() => {
+    if (isPrerender()) return undefined;
     const scrollContainer = scrollContainerRef.current;
     if (!scrollContainer) return undefined;
 
     const previousScrollBehavior = document.documentElement.style.scrollBehavior;
     document.documentElement.style.scrollBehavior = 'auto';
+    const initialHash = window.location.hash;
+    const initialTargetId = initialHash ? initialHash.slice(1) : '';
+
+    window.scrollTo(0, 0);
+    scrollContainer.scrollTop = 0;
 
     // Helper to ensure sections have a transform
     const applyTransformFallback = (el) => {
@@ -250,15 +278,30 @@ function Home() {
 
     fixScrollSections();
 
+    const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches
+      || window.matchMedia('(max-width: 1024px)').matches;
     const loco = new SafeLocomotiveScroll({
       el: scrollContainer,
-      smooth: true,
+      smooth: !isTouch,
       lerp: 0.12,
-      tablet: { smooth: true },
+      tablet: { smooth: false, breakpoint: 1024 },
       smartphone: { smooth: false },
       resetNativeScroll: true,
       reloadOnContextChange: true
     });
+
+    const scrollToInitialTarget = () => {
+      if (initialTargetId) {
+        const destination = scrollContainer.querySelector(`#${CSS.escape(initialTargetId)}`);
+        if (destination) {
+          loco.scrollTo(destination, { offset: 0, duration: 0, disableLerp: true });
+          return;
+        }
+      }
+      loco.scrollTo(0, { duration: 0, disableLerp: true });
+    };
+
+    scrollToInitialTarget();
 
     // Override update to always apply fix
     const originalUpdate = loco.update.bind(loco);
@@ -337,49 +380,8 @@ function Home() {
       );
     });
 
-    const keyholeSection = keyholeRef.current;
-    const keyhole = keyholeSection?.querySelector('.keyhole');
-    const arrow = keyholeSection?.querySelector('.arrow');
-    const content = keyholeSection?.querySelector('.keyhole-section__content');
-    if (keyhole && content) {
-      tweens.push(
-        gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: keyholeSection,
-              scroller: scrollContainer,
-              start: 'top bottom',
-              end: 'top 40%',
-              scrub: 0.55
-            }
-          })
-          .fromTo(
-            keyhole,
-            { clipPath: 'inset(49% 49% 49% 49% round 80px)' },
-            { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out' }
-          )
-          .fromTo(
-            content,
-            { opacity: 1, clipPath: 'inset(49% 49% 49% 49% round 80px)' },
-            { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out' },
-            0
-          )
-      );
-      if (arrow) {
-        tweens.push(
-          gsap.to(arrow, {
-            opacity: 0,
-            scrollTrigger: {
-              trigger: keyholeSection,
-              scroller: scrollContainer,
-              start: 'top bottom',
-              end: 'top 70%',
-              scrub: 0.55
-            }
-          })
-        );
-      }
-    }
+    // Keyhole reveal is driven by its own rAF effect (see below) — bypasses
+    // Locomotive/ScrollTrigger sync issues so the clip-path reveal is reliable.
 
     scrollContainer.querySelectorAll('.tfx-line').forEach((line) => {
       tweens.push(
@@ -403,22 +405,37 @@ function Home() {
     const refresh = () => loco.update();
     ScrollTrigger.addEventListener('refresh', refresh);
 
+    const tickerUpdate = () => ScrollTrigger.update();
+    gsap.ticker.add(tickerUpdate);
+
     let timeoutId;
+    let timeoutId2;
     requestAnimationFrame(() => {
       timeoutId = setTimeout(() => {
         loco.update();
         ScrollTrigger.refresh();
+        timeoutId2 = setTimeout(() => {
+          loco.update();
+          ScrollTrigger.refresh();
+        }, 1500);
       }, 500);
     });
 
     return () => {
       clearTimeout(timeoutId);
+      clearTimeout(timeoutId2);
+      gsap.ticker.remove(tickerUpdate);
       scrollContainer.removeEventListener('click', handleAnchorClick);
       ScrollTrigger.removeEventListener('refresh', refresh);
       triggers.forEach((trigger) => trigger.kill());
       tweens.forEach((tween) => tween.kill());
       loco.off('scroll', handleScroll);
       loco.destroy();
+      document.documentElement.classList.remove('has-scroll-smooth', 'has-scroll-init', 'has-scroll-dragging');
+      document.body.style.removeProperty('transform');
+      document.body.style.removeProperty('position');
+      document.body.style.removeProperty('top');
+      document.body.style.removeProperty('left');
       document.documentElement.style.scrollBehavior = previousScrollBehavior;
       gsap.to(document.body, {
         duration: 0.3,
@@ -432,6 +449,56 @@ function Home() {
     };
   }, []);
 
+  // Keyhole reveal — driven by getBoundingClientRect() each frame so it works
+  // regardless of Locomotive/ScrollTrigger sync state. Locomotive moves the
+  // page via CSS transform, so the section's visual rect updates accordingly.
+  useEffect(() => {
+    if (isPrerender()) return undefined;
+    const section = keyholeRef.current;
+    if (!section) return undefined;
+    const keyhole = section.querySelector('.keyhole');
+    const content = section.querySelector('.keyhole-section__content');
+    const arrow = section.querySelector('.arrow');
+    if (!keyhole || !content) return undefined;
+
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    const startInset = isMobile ? 10 : 49;
+    const startRadius = isMobile ? 40 : 80;
+
+    const applyClip = (inset, radius) => {
+      const clip = `inset(${inset}% ${inset}% ${inset}% ${inset}% round ${radius}px)`;
+      keyhole.style.clipPath = clip;
+      content.style.clipPath = clip;
+    };
+
+    content.style.opacity = '1';
+    applyClip(startInset, startRadius);
+    if (arrow) arrow.style.opacity = '1';
+
+    let rafId = 0;
+    const tick = () => {
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      // progress: 0 when section top is at viewport bottom, 1 when section top is at 40% of viewport
+      const denom = vh - vh * 0.4;
+      const raw = (vh - rect.top) / denom;
+      const progress = Math.max(0, Math.min(1, raw));
+      const eased = progress * progress * (3 - 2 * progress); // smoothstep
+      applyClip(startInset * (1 - eased), startRadius * (1 - eased));
+      if (arrow) arrow.style.opacity = String(Math.max(0, 1 - progress * 2));
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      keyhole.style.clipPath = '';
+      content.style.clipPath = '';
+      content.style.opacity = '';
+      if (arrow) arrow.style.opacity = '';
+    };
+  }, []);
+
   useEffect(() => {
     const logoStrip = logoStripRef.current;
     if (!logoStrip || logoStrip.dataset.cloned) return;
@@ -440,6 +507,70 @@ function Home() {
     clone.setAttribute('aria-hidden', 'true');
     logoStrip.after(clone);
     logoStrip.dataset.cloned = 'true';
+  }, []);
+
+  // .tfx-line click + hover behavior, all viewports:
+  //   • Hover reveals the accent panel (handled in CSS via :hover).
+  //   • First click also reveals it (and dims siblings).
+  //   • Click on an already-revealed line follows the Link to that service.
+  //   • Clicking outside the list collapses any revealed line.
+  useEffect(() => {
+    const lines = Array.from(document.querySelectorAll('.tfx-line'));
+    if (!lines.length) return undefined;
+
+    const onClick = (event) => {
+      const line = event.currentTarget;
+      const isRevealed = line.classList.contains('tfx-line--revealed');
+      if (isRevealed) return;
+      event.preventDefault();
+      lines.forEach((other) => other.classList.remove('tfx-line--revealed'));
+      line.classList.add('tfx-line--revealed');
+    };
+
+    // Hover also locks the reveal in (so the CSS hover state persists on
+    // touch devices that emulate hover via long-press, and so the click+
+    // reveal class is consistent with whatever's hovered).
+    const onPointerEnter = (event) => {
+      const line = event.currentTarget;
+      lines.forEach((other) => {
+        if (other !== line) other.classList.remove('tfx-line--revealed');
+      });
+      line.classList.add('tfx-line--revealed');
+    };
+
+    const onPointerLeaveContainer = (event) => {
+      // When the cursor leaves the list entirely, collapse any revealed item.
+      const related = event.relatedTarget;
+      if (related && related.closest && related.closest('.fx-wrap')) return;
+      lines.forEach((other) => other.classList.remove('tfx-line--revealed'));
+    };
+
+    const onPointerDown = (event) => {
+      const target = event.target;
+      if (!target.closest || target.closest('.tfx-line')) return;
+      lines.forEach((other) => other.classList.remove('tfx-line--revealed'));
+    };
+
+    lines.forEach((line) => {
+      line.addEventListener('click', onClick);
+      line.addEventListener('pointerenter', onPointerEnter);
+    });
+    const wrap = lines[0]?.closest('.fx-wrap');
+    if (wrap) {
+      wrap.addEventListener('pointerleave', onPointerLeaveContainer);
+    }
+    document.addEventListener('pointerdown', onPointerDown, true);
+
+    return () => {
+      lines.forEach((line) => {
+        line.removeEventListener('click', onClick);
+        line.removeEventListener('pointerenter', onPointerEnter);
+      });
+      if (wrap) {
+        wrap.removeEventListener('pointerleave', onPointerLeaveContainer);
+      }
+      document.removeEventListener('pointerdown', onPointerDown, true);
+    };
   }, []);
 
   useEffect(() => {
@@ -498,6 +629,7 @@ function Home() {
   }, []);
 
   useEffect(() => {
+    if (isPrerender()) return undefined;
     const scriptSrc = 'https://www.youtube.com/iframe_api';
     const onReady = () => setYtReady(true);
     if (window.YT && window.YT.Player) {
@@ -555,6 +687,7 @@ function Home() {
   }, [isVideoOpen, closeVideoModal]);
 
   useEffect(() => {
+    if (isPrerender()) return undefined;
     const canvas = fluidCanvasRef.current;
     const wrap = fluidWrapRef.current;
     if (!canvas || !wrap) return undefined;
@@ -647,7 +780,10 @@ function Home() {
       };
 
       const updatePointer = (event) => {
-        event.preventDefault();
+        // Preserve native scroll on touch devices while still tracking pointer position.
+        if (event.type === 'mousemove' && event.cancelable) {
+          event.preventDefault();
+        }
         const rect = canvas.getBoundingClientRect();
         const point = event.touches ? event.touches[0] : event;
         const x = Math.max(0, Math.min(rect.width, point.clientX - rect.left));
@@ -829,52 +965,11 @@ function Home() {
 
           <section id="plan" className="scroll-section" data-bgcolor="#A3F7BF" data-textcolor="#1f2937" data-scroll-section>
             <div className="section-inner">
-              <div className="section-top">
-                <a href="#ai-guide" className="cta-slide">See pricing & process</a>
-              </div>
               <div className="plan-content">
                 <h2 className="display-xl plan-headline">
-                  <span
-                    className="hover-video-trigger"
-                    onMouseEnter={() => handlePreviewEnter(0)}
-                    onMouseLeave={() => handlePreviewLeave(0)}
-                  >
-                    <span className="hl hl-cyan">Web development</span>
-                    <span className="hover-video-preview" aria-hidden="true">
-                      <video
-                        ref={(el) => {
-                          hoverVideoRefs.current[0] = el;
-                        }}
-                        muted
-                        loop
-                        playsInline
-                        preload="auto"
-                      >
-                        <source src="/assets/plan-preview.mp4" type="video/mp4" />
-                      </video>
-                    </span>
-                  </span>{' '}
+                  <span className="hl hl-cyan">Web development</span>{' '}
                   and{' '}
-                  <span
-                    className="hover-video-trigger"
-                    onMouseEnter={() => handlePreviewEnter(1)}
-                    onMouseLeave={() => handlePreviewLeave(1)}
-                  >
-                    <span className="hl hl-pink">digital marketing</span>
-                    <span className="hover-video-preview" aria-hidden="true">
-                      <video
-                        ref={(el) => {
-                          hoverVideoRefs.current[1] = el;
-                        }}
-                        muted
-                        loop
-                        playsInline
-                        preload="auto"
-                      >
-                        <source src="/assets/plan-preview.mp4" type="video/mp4" />
-                      </video>
-                    </span>
-                  </span>{' '}
+                  <span className="hl hl-pink">digital marketing</span>{' '}
                   experts.
                 </h2>
                 <p className="subhead">Focused sprints. Clear outcomes. Real growth.</p>
@@ -942,11 +1037,17 @@ function Home() {
                 >
                   {PRODUCT_CARDS.map((card, index) => (
                     <article
-                      className="project-card"
+                      className={`project-card${card.hideActiveText ? ' project-card--hide-active-text' : ''}`}
                       key={card.title}
                       active={index === activeCard ? 'true' : null}
                       onMouseEnter={() => goToCard(index)}
-                      onClick={() => goToCard(index)}
+                      onClick={() => {
+                        if (card.url && index === activeCard) {
+                          window.open(card.url, '_blank', 'noopener,noreferrer');
+                          return;
+                        }
+                        goToCard(index);
+                      }}
                     >
                       <img
                         className="project-card__bg"
@@ -1000,15 +1101,17 @@ function Home() {
               <div className="marquee">
                 <ul id="logoStrip" ref={logoStripRef}>
                   {LOGO_ITEMS.map((item) => (
-                    <li className="logo-item" key={item}>
-                      {item}
+                    <li className="logo-item logo-item--image" key={item.name}>
+                      <img src={item.src} alt={`${item.name} logo`} loading="lazy" />
+                      <span>{item.name}</span>
                     </li>
                   ))}
                 </ul>
                 <ul aria-hidden="true">
                   {LOGO_ITEMS.map((item) => (
-                    <li className="logo-item" key={`${item}-clone`}>
-                      {item}
+                    <li className="logo-item logo-item--image" key={`${item.name}-clone`}>
+                      <img src={item.src} alt="" loading="lazy" />
+                      <span>{item.name}</span>
                     </li>
                   ))}
                 </ul>
@@ -1025,9 +1128,6 @@ function Home() {
             aria-label="Customer testimonials"
           >
             <div className="section-inner">
-              <div className="section-top">
-                <a href="#ai-guide" className="cta-slide">Book a call</a>
-              </div>
               <div className="t-wrap">
                 <div className="t-head">
                   <h3>Real results from real clients</h3>
@@ -1043,14 +1143,6 @@ function Home() {
                         <div className={`t-card ${index === testimonialIndex ? 'active' : ''}`.trim()} key={review.name}>
                           <blockquote className="t-quote">“{review.review}”</blockquote>
                           <div className="t-details">
-                            <img
-                              className="t-avatar"
-                              src={review.avatar}
-                              alt={`${review.name} - CapeWeb client testimonial`}
-                              width="60"
-                              height="60"
-                              loading="lazy"
-                            />
                             <div>
                               <p className="t-name">{review.name}</p>
                               <p className="t-role">{review.role}</p>
@@ -1070,9 +1162,6 @@ function Home() {
 
           <section id="ai-guide" className="scroll-section" data-bgcolor="#93C5FD" data-textcolor="#1f2937" data-scroll-section>
             <div className="section-inner" style={{ textAlign: 'center' }}>
-              <div className="section-top" style={{ justifyContent: 'flex-end' }}>
-                <a href="#yt-hero" className="cta-slide">Watch the demo</a>
-              </div>
               <h2 className="display-lg">
                 Steal our <span className="hl hl-green">automation playbook</span>.
               </h2>
@@ -1129,61 +1218,6 @@ function Home() {
                 </defs>
                 <rect x="0" y="0" width="1600" height="900" fill="#A78BFA" mask="url(#cutout-mask)" />
               </svg>
-            </div>
-          </section>
-
-          <section
-            id="yt-hero"
-            className="scroll-section"
-            data-bgcolor="#0b0f1a"
-            data-textcolor="#ffffff"
-            data-scroll-section
-            aria-label="Watch how we help you save time"
-          >
-            <div className="section-inner" style={{ gap: '1rem', textAlign: 'center', marginBottom: '3rem' }}>
-              <h2 className="display-lg">
-                Watch how we <span className="hl hl-pink">automate the boring stuff</span>.
-              </h2>
-              <p className="subhead" style={{ margin: '0 auto', maxWidth: '860px' }}>
-                A quick walkthrough showing SEO + social + AI working together.
-              </p>
-            </div>
-            <div className="header" data-bg-video={BG_VIDEO_ID} data-fg-video={FG_VIDEO_ID}>
-              <div className="header__background">
-                <iframe
-                  id="bg-iframe"
-                  ref={bgIframeRef}
-                  title="Background video"
-                  src=""
-                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-                  loading="eager"
-                  referrerPolicy="origin"
-                />
-              </div>
-              <div
-                className="header__video-overlay js-video-overlay"
-                ref={videoOverlayRef}
-                style={{ backgroundImage: `url('https://img.youtube.com/vi/${BG_VIDEO_ID}/maxresdefault.jpg')` }}
-              />
-              <div className="header__scrim" aria-hidden="true" />
-              <div className="play-cta">
-                <button className="play-cta__btn" id="openPlayer" type="button" aria-label="Play video" onClick={openVideoModal}>
-                  <span className="play-cta__ring" aria-hidden="true" />
-                  <span className="play-cta__icon" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-            <div className={`video-modal ${isVideoOpen ? 'is-open' : ''}`.trim()} id="videoModal" aria-hidden={!isVideoOpen} aria-label="Video player dialog">
-              <div className="video-modal__backdrop" id="modalBackdrop" role="presentation" onClick={closeVideoModal} />
-              <div className="video-modal__stage" role="dialog" aria-modal="true">
-                <button className="video-modal__close" id="closePlayer" type="button" aria-label="Close video" onClick={closeVideoModal}>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <line x1="18" y1="6" x2="6" y2="18" />
-                    <line x1="6" y1="6" x2="18" y2="18" />
-                  </svg>
-                </button>
-                <div id="yt-fg" />
-              </div>
             </div>
           </section>
 

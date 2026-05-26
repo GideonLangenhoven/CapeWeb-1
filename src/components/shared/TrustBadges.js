@@ -1,6 +1,5 @@
 import React from 'react';
 import { CheckCircleIcon, ShieldCheckIcon, ClockIcon, MapPinIcon } from '@heroicons/react/24/outline';
-import './TrustBadges.css';
 
 /**
  * TrustBadges Component

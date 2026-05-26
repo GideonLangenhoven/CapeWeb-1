@@ -3,6 +3,7 @@ import LocomotiveScroll from 'locomotive-scroll';
 import 'locomotive-scroll/dist/locomotive-scroll.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { isPrerender } from '../utils/isPrerender';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -77,6 +78,7 @@ export default function useLocomotiveScroll(start, smooth = true) {
     const locomotiveScrollRef = useRef(null);
 
     useEffect(() => {
+        if (isPrerender()) return;
         if (!start || !scrollRef.current) return;
 
         const scrollEl = scrollRef.current;

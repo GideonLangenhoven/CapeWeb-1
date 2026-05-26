@@ -1,5 +1,4 @@
 import React from 'react';
-import '../styles/TitleStack.css';
 
 const TitleStack = ({
   as: Component = 'h2',

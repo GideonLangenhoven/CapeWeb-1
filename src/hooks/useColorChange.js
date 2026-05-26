@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { isPrerender } from '../utils/isPrerender';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -10,6 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
  */
 export default function useColorChange(scrollRef) {
     useEffect(() => {
+        if (isPrerender()) return;
         const scrollContainer = scrollRef.current;
         if (!scrollContainer) {
             console.warn('useColorChange: scrollContainer is null');

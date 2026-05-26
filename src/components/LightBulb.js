@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { Draggable } from 'gsap/Draggable';
-import './LightBulb.css';
 
 // Ensure GSAP plugins are registered
 gsap.registerPlugin(Draggable);

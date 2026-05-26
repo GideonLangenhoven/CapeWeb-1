@@ -1,5 +1,4 @@
 import React, { useRef, useState } from 'react';
-import '../styles/CapeWebBlueprint.css';
 import {
   Pillar2ModuleA,
   Pillar2ModuleB,

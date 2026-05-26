@@ -1,0 +1,38 @@
+.wa-floating-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #25d366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
+  z-index: 9998;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wa-floating-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.6);
+}
+
+.wa-floating-btn:active {
+  transform: scale(0.96);
+}
+
+@media (max-width: 640px) {
+  .wa-floating-btn {
+    bottom: 16px;
+    right: 16px;
+    width: 52px;
+    height: 52px;
+  }
+  .wa-floating-btn svg {
+    width: 28px;
+    height: 28px;
+  }
+}

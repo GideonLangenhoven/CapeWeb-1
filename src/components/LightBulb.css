@@ -33,17 +33,64 @@ body {
      We can let the component control document.documentElement style. */
 }
 
+/* Wrapper around the hero title — gives the bulb a stable anchor that scales
+   with the title's font-size, so the bulb stays in the same spot relative
+   to the words at any viewport width. */
+.contact-hero-title-wrap {
+    position: relative;
+    display: inline-block;
+    width: max-content;
+    max-width: 100%;
+}
+
+.contact-hero-title-wrap .expand-title-hero {
+    margin: 0;
+}
+
 .toggle-scene {
     overflow: visible !important;
-    height: 400px;
-    /* Matched to text height */
+    /* Sized in em so it scales with the title font-size */
+    height: 10em;
+    width: auto;
     position: absolute;
-    top: 21rem;
-    /* Moved 2rem up */
-    right: calc(5vw + 20rem);
-    /* Moved 10rem right (from 30rem) */
-    /* Position to the right as requested */
+    top: -1em;
+    right: -7em;
     z-index: 100;
+    pointer-events: auto;
+}
+
+@media (max-width: 768px) {
+    /* Keep the bulb anchored to the heading on mobile too. The wrapper
+       sizes to its content so the bulb's em-relative position scales with
+       the heading font, sitting just to the right of the title block. */
+    .contact-hero-title-wrap {
+        display: inline-block;
+        width: max-content;
+        max-width: 100%;
+        position: relative;
+    }
+    .toggle-scene {
+        position: absolute;
+        height: 4em;
+        width: auto;
+        top: -0.6em;
+        right: -3.6em;
+        margin: 0;
+        display: block;
+        pointer-events: auto;
+        z-index: 100;
+    }
+}
+
+/* Very narrow phones — bulb floats over the right edge of the heading
+   instead of breaking the layout. */
+@media (max-width: 420px) {
+    .toggle-scene {
+        height: 3.4em;
+        top: -0.4em;
+        right: -1.6em;
+        opacity: 0.95;
+    }
 }
 
 .toggle-scene__cord {

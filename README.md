@@ -1,22 +1,88 @@
-# RDS
-RDS
+# CapeWeb-1 Marketing Site
 
-## Deepseek API integration
+Marketing site for CapeWeb built on React 18 + Create React App, with scroll-driven sections and interactive UI. The homepage uses GSAP/ScrollTrigger, Locomotive Scroll, and custom hooks to orchestrate animation sequences and on-scroll transitions.
 
-The CapeWeb Blueprint now calls `/api/deepseek/run` to remix the syllabus automatically. The endpoint lives at `api/deepseek/run.js` and expects the following environment variables:
+## Requirements
 
-- `DEEPSEEK_API_KEY` – required to call Deepseek's chat/completions API securely.
-- `DEEPSEEK_MODEL` – optional, defaults to `deepseek-chat`.
-- `DEEPSEEK_API_URL` – optional override of the API base (`https://api.deepseek.com/v1/chat/completions`).
+- Node.js 18+ recommended (Node 16 supported via `node-fetch` fallback in the API)
+- npm 9+
 
-### Local development
+## Project structure
 
-This repository uses Create React App, so the `/api` folder is resolved when the app is served through a platform that executes serverless functions (e.g., `vercel dev`, Vercel production, Netlify functions). If you run `npm start` only, the browser will fall back to the on-device adaptive plan because `/api/deepseek/run` won't exist.
+- `src/index.js` - app bootstrap
+- `src/pages` - route-level pages (Home, Services, Work, etc.)
+- `src/components` - reusable UI and feature components
+- `src/styles` - shared stylesheets
+- `src/data` - content/data modules used by pages and components
+- `src/hooks` - custom hooks (scroll, media queries, motion, etc.)
+- `src/assets` - bundled image assets
+- `public` - static assets and downloads
+- `api` - serverless functions (Deepseek integration)
+- `e2e` - Playwright tests
 
-For a full end-to-end loop locally:
+## Install and run (frontend only)
 
-1. Install dependencies (including the new `node-fetch`) and set your Deepseek key.
-2. Run `vercel dev` (or your hosting provider's equivalent) so the React app and the `/api` function run together.
-3. The UI auto-refreshes whenever your Business DNA or quiz results change; tweak one Business DNA field if you need to force a refresh or surface API errors inline.
+```bash
+npm install
+npm start
+```
 
-If no API key is set, the endpoint returns a safe fallback using the locally computed adaptive plan so you can still demo the UX without live AI calls.
+`npm start` runs the CRA dev server on `http://localhost:3000`. Serverless functions under `api/` are not available via the CRA dev server.
+
+## Build
+
+```bash
+npm run build
+```
+
+Build output is written to `build/`.
+
+## API: Deepseek syllabus remix
+
+The CapeWeb Blueprint uses `/api/deepseek/run` to remix the syllabus. The function lives at `api/deepseek/run.js` and accepts a POST body shaped like:
+
+```json
+{
+  "userBrief": {},
+  "adaptivePlan": [],
+  "quizStatuses": {},
+  "softwareMap": "",
+  "signature": null
+}
+```
+
+If `DEEPSEEK_API_KEY` is missing, the API returns a fallback plan built from `adaptivePlan` and sets `mocked: true` in the response.
+
+### Environment variables
+
+- `DEEPSEEK_API_KEY` (required for live requests)
+- `DEEPSEEK_MODEL` (optional, default: `deepseek-chat`)
+- `DEEPSEEK_API_URL` (optional, default: `https://api.deepseek.com/v1/chat/completions`)
+
+### Run API locally
+
+Use a serverless dev runtime so the React app and `/api` functions run together, for example:
+
+```bash
+vercel dev
+```
+
+Any platform that maps `/api/*` to `api/` will work. Without a function runtime, the UI falls back to the client-side adaptive plan.
+
+## Testing
+
+Unit tests (CRA/Jest):
+
+```bash
+npm test
+```
+
+End-to-end tests (Playwright):
+
+```bash
+npx playwright test
+```
+
+## Deployment
+
+This app is deployable to any CRA-compatible host. For the Deepseek endpoint, deploy to a platform that supports serverless functions and routes `/api/*` to `api/`.

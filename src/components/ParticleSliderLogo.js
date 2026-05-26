@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import './ParticleSliderLogo.css';
 
 const ParticleSliderLogo = ({ width = 200, height = 60, className = '' }) => {
   const canvasRef = useRef(null);

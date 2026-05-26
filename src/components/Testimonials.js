@@ -1,6 +1,5 @@
 import React from 'react';
 import TestimonialSlideshow from '../components/TestimonialSlideshow';
-import '../styles/pages.css';
 
 const Testimonials = () => {
   return (

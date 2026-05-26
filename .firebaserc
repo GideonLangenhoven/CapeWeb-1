@@ -1,5 +1,6 @@
 {
   "projects": {
-    "default": "rds-c934c"
+    "default": "rds-c934c",
+    "capeweb": "capeweb-d5984"
   }
 }

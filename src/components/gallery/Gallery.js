@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { galleryData } from '../../data/galleryData';
 import useLocomotiveScroll from '../../hooks/useLocomotiveScroll';
 import Footer from '../Footer';
-import './Gallery.css';
 
 const GalleryModal = ({ item, onClose, onNext, onPrev }) => {
   useEffect(() => {

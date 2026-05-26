@@ -1,6 +1,5 @@
 import React, { useEffect, useCallback } from 'react';
 import { useModal } from '../context/ModalContext';
-import '../styles/Modal.css';
 
 const Modal = () => {
   const { isOpen, closeModal, modalContent, modalConfig } = useModal();

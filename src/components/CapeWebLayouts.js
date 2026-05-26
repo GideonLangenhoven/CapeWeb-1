@@ -1,6 +1,5 @@
 import React from 'react';
 import { CWHeading, CWCard, CWProgressBar, CWBadge } from './CapeWebUI';
-import '../styles/CapeWebDesignSystem.css';
 
 /**
  * CapeWeb Layout System

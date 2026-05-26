@@ -11,7 +11,6 @@ import {
   Star,
   Heart
 } from 'lucide-react';
-import '../styles/Footer2.css';
 import SplitRevealLogo from './SplitRevealLogo';
 
 const LATEST_NEWS = [
@@ -166,11 +165,11 @@ export default function Footer() {
               </li>
               <li className="footer2__list-item">
                 <Phone size={20} />
-                <span>0716145061</span>
+                <a href="tel:+27716145061" style={{ textDecoration: 'none', color: 'inherit' }}>+27716145061</a>
               </li>
               <li className="footer2__list-item">
                 <Mail size={20} />
-                <span>info@capeweb.com</span>
+                <span>info@capeweb.co.za</span>
               </li>
             </ul>
             <FooterInput />
@@ -220,21 +219,11 @@ export default function Footer() {
             <ul className="footer2__list">
               <li className="footer2__list-item"><a href="/" style={{ color: 'inherit', textDecoration: 'none' }}>Home</a></li>
               <li className="footer2__list-item"><a href="/services" style={{ color: 'inherit', textDecoration: 'none' }}>Services</a></li>
-              <li className="footer2__list-item"><a href="/work" style={{ color: 'inherit', textDecoration: 'none' }}>Work</a></li>
               <li className="footer2__list-item"><a href="/resources" style={{ color: 'inherit', textDecoration: 'none' }}>Resources</a></li>
               <li className="footer2__list-item"><a href="/contact" style={{ color: 'inherit', textDecoration: 'none' }}>Contact</a></li>
             </ul>
           </div>
 
-          <div className="footer2__col">
-            <div className="footer2__insta-head">
-              <SectionTitle>Instagram</SectionTitle>
-              <a href="#" className="footer2__link">
-                @capeweb
-              </a>
-            </div>
-            <InstagramFeed />
-          </div>
         </div>
 
         <div className="footer2__bottom">

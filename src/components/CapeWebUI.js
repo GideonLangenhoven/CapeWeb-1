@@ -1,6 +1,4 @@
 import React from 'react';
-import '../styles/CapeWebBlueprint.css';
-import '../styles/CapeWebDesignSystem.css';
 
 /**
  * CapeWeb UI Utility Components

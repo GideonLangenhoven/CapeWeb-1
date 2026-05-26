@@ -1,10 +1,9 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Draggable } from 'gsap/Draggable';
 import { Flip } from 'gsap/Flip';
 import { CustomEase } from 'gsap/CustomEase';
-import './Gallery.css';
-import '../styles/gallery-loader.css';
+import useMediaQuery from '../hooks/useMediaQuery';
 
 gsap.registerPlugin(Draggable, Flip, CustomEase);
 
@@ -44,9 +43,62 @@ const IMAGE_DATA = [
 ];
 
 export default function Gallery() {
-    const galleryRef = useRef(null);
+    const isMobile = useMediaQuery('(max-width: 991px)');
+    const [activeMobileIndex, setActiveMobileIndex] = useState(null);
+    const lightboxTouchStart = useRef({ x: 0, y: 0 });
+
+    const mobileGalleryItems = useMemo(() => {
+        return IMAGE_DATA.map((item, index) => ({
+            ...item,
+            imageUrl: SITE_IMAGES[index % SITE_IMAGES.length],
+        }));
+    }, []);
+
+    const activeMobileItem = activeMobileIndex === null ? null : mobileGalleryItems[activeMobileIndex];
+
+    const handleMobilePrevious = () => {
+        if (activeMobileIndex === null) return;
+        setActiveMobileIndex((activeMobileIndex - 1 + mobileGalleryItems.length) % mobileGalleryItems.length);
+    };
+
+    const handleMobileNext = () => {
+        if (activeMobileIndex === null) return;
+        setActiveMobileIndex((activeMobileIndex + 1) % mobileGalleryItems.length);
+    };
+
+    const handleLightboxTouchStart = (event) => {
+        const touch = event.touches?.[0];
+        if (!touch) return;
+        lightboxTouchStart.current = { x: touch.clientX, y: touch.clientY };
+    };
+
+    const handleLightboxTouchEnd = (event) => {
+        const touch = event.changedTouches?.[0];
+        if (!touch) return;
+
+        const deltaX = touch.clientX - lightboxTouchStart.current.x;
+        const deltaY = touch.clientY - lightboxTouchStart.current.y;
+        const horizontalThreshold = 48;
+        const verticalGuard = 40;
+
+        if (Math.abs(deltaX) < horizontalThreshold || Math.abs(deltaY) > verticalGuard) {
+            return;
+        }
+
+        if (deltaX > 0) {
+            handleMobilePrevious();
+            return;
+        }
+
+        handleMobileNext();
+    };
 
     useEffect(() => {
+        if (isMobile) {
+            document.body.classList.remove('gallery-mode');
+            return undefined;
+        }
+
         // Add gallery-mode class to body
         document.body.classList.add('gallery-mode');
 
@@ -772,7 +824,146 @@ export default function Gallery() {
                 window.gallery = null;
             }
         };
-    }, []);
+    }, [isMobile]);
+
+    useEffect(() => {
+        if (!isMobile) return undefined;
+
+        const handleKeydown = (event) => {
+            if (activeMobileIndex === null) return;
+            if (event.key === 'Escape') {
+                setActiveMobileIndex(null);
+                return;
+            }
+
+            if (event.key === 'ArrowLeft') {
+                handleMobilePrevious();
+                return;
+            }
+
+            if (event.key === 'ArrowRight') {
+                handleMobileNext();
+            }
+        };
+
+        document.addEventListener('keydown', handleKeydown);
+        return () => document.removeEventListener('keydown', handleKeydown);
+    }, [activeMobileIndex, isMobile]);
+
+    useEffect(() => {
+        if (!isMobile) return undefined;
+
+        document.body.style.overflow = activeMobileItem ? 'hidden' : '';
+        return () => {
+            document.body.style.overflow = '';
+        };
+    }, [activeMobileItem, isMobile]);
+
+    if (isMobile) {
+        return (
+            <div className="gallery-mobile-shell">
+                <header className="gallery-mobile-hero">
+                    <p className="gallery-mobile-eyebrow">CapeWeb Gallery</p>
+                    <h1>Work That Feels Alive On Mobile.</h1>
+                    <p className="gallery-mobile-subtitle">
+                        Swipe through featured visuals, tap any card for an immersive view, and move through the collection effortlessly.
+                    </p>
+                    <div className="gallery-mobile-chips">
+                        <span>Curated Flow</span>
+                        <span>Snap Navigation</span>
+                        <span>{mobileGalleryItems.length} Stories</span>
+                    </div>
+                </header>
+
+                <section className="gallery-mobile-rail" aria-label="Mobile gallery slider">
+                    {mobileGalleryItems.map((item, index) => (
+                        <article
+                            className="gallery-mobile-card"
+                            key={`${item.number}-${item.title}`}
+                            onClick={() => setActiveMobileIndex(index)}
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(event) => {
+                                if (event.key === 'Enter' || event.key === ' ') {
+                                    event.preventDefault();
+                                    setActiveMobileIndex(index);
+                                }
+                            }}
+                        >
+                            <img src={item.imageUrl} alt={item.title} loading="lazy" />
+                            <div className="gallery-mobile-card__overlay">
+                                <div className="gallery-mobile-card__meta">
+                                    <span>{item.number}</span>
+                                    <span>Tap to explore</span>
+                                </div>
+                                <h2>{item.title}</h2>
+                                <p>{item.description}</p>
+                            </div>
+                        </article>
+                    ))}
+                </section>
+
+                <section className="gallery-mobile-grid" aria-label="Quick browse gallery">
+                    <div className="gallery-mobile-grid__header">
+                        <h2>Quick Browse</h2>
+                        <p>Designed for one-hand scrolling and fast visual scanning.</p>
+                    </div>
+                    <div className="gallery-mobile-grid__items">
+                        {mobileGalleryItems.map((item, index) => (
+                            <button
+                                type="button"
+                                className="gallery-mobile-grid__item"
+                                key={`${item.number}-thumb`}
+                                onClick={() => setActiveMobileIndex(index)}
+                            >
+                                <img src={item.imageUrl} alt={item.title} loading="lazy" />
+                                <span>{item.title}</span>
+                            </button>
+                        ))}
+                    </div>
+                </section>
+
+                {activeMobileItem && (
+                    <div
+                        className="gallery-mobile-lightbox"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={`${activeMobileItem.title} detail view`}
+                        onClick={() => setActiveMobileIndex(null)}
+                    >
+                        <div
+                            className="gallery-mobile-lightbox__sheet"
+                            onClick={(event) => event.stopPropagation()}
+                            onTouchStart={handleLightboxTouchStart}
+                            onTouchEnd={handleLightboxTouchEnd}
+                        >
+                            <button
+                                type="button"
+                                className="gallery-mobile-lightbox__close"
+                                aria-label="Close gallery item"
+                                onClick={() => setActiveMobileIndex(null)}
+                            >
+                                ×
+                            </button>
+                            <img src={activeMobileItem.imageUrl} alt={activeMobileItem.title} />
+                            <div className="gallery-mobile-lightbox__content">
+                                <div className="gallery-mobile-lightbox__meta">
+                                    <span>{activeMobileItem.number}</span>
+                                    <span>{activeMobileIndex + 1} / {mobileGalleryItems.length}</span>
+                                </div>
+                                <h3>{activeMobileItem.title}</h3>
+                                <p>{activeMobileItem.description}</p>
+                                <div className="gallery-mobile-lightbox__actions">
+                                    <button type="button" onClick={handleMobilePrevious}>Previous</button>
+                                    <button type="button" onClick={handleMobileNext}>Next</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                )}
+            </div>
+        );
+    }
 
     return (
         <div className="gallery-page-wrapper">

@@ -1,7 +1,6 @@
 import React from 'react';
 import useLocomotiveScroll from '../hooks/useLocomotiveScroll';
 import Footer from '../components/Footer';
-import './Privacy.css';
 
 /**
  * Privacy Policy Page

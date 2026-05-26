@@ -1,7 +1,6 @@
 import React from 'react';
 import Footer from '../components/Footer';
 import LightBulb from '../components/LightBulb';
-import './Contact.css';
 
 function Contact() {
   const [formData, setFormData] = React.useState({ name: '', email: '', message: '' });
@@ -47,12 +46,14 @@ function Contact() {
 
         {/* 1. HERO SECTION (WHITE aka Lightbulb Theme) */}
         <section className="section-white" data-scroll-section style={{ position: 'relative', backgroundColor: 'var(--lb-bg)', color: 'var(--lb-text)', transition: 'all 0.3s' }}>
-          <LightBulb />
           <div className="expand-label">Get In Touch</div>
-          <h1 className="expand-title-hero reveal-text" style={{ color: 'var(--lb-text)', transition: 'color 0.3s' }}>
-            LET'S START A<br />
-            CONVERSATION.
-          </h1>
+          <div className="contact-hero-title-wrap">
+            <LightBulb />
+            <h1 className="expand-title-hero reveal-text" style={{ color: 'var(--lb-text)', transition: 'color 0.3s' }}>
+              LET'S START A<br />
+              CONVERSATION.
+            </h1>
+          </div>
           <p className="expand-text-lg reveal-text" style={{ color: 'var(--lb-text)', marginTop: '2rem', transition: 'color 0.3s' }}>
             Whether you have a specific project in mind or just want to explore what's possible, we're here to listen.
           </p>
@@ -125,11 +126,11 @@ function Contact() {
           <ul className="contact-info-list" style={{ color: 'var(--lb-text)' }}>
             <li className="contact-info-item reveal-text">
               <span className="contact-info-label">Email</span>
-              <a href="mailto:hello@capeweb.co.za" className="contact-info-value" style={{ color: 'var(--lb-text)' }}>hello@capeweb.co.za</a>
+              <a href="mailto:info@capeweb.co.za" className="contact-info-value" style={{ color: 'var(--lb-text)' }}>info@capeweb.co.za</a>
             </li>
             <li className="contact-info-item reveal-text">
               <span className="contact-info-label">Phone</span>
-              <a href="tel:+27211234567" className="contact-info-value" style={{ color: 'var(--lb-text)' }}>+27 (0) 21 123 4567</a>
+              <a href="tel:+27716145061" className="contact-info-value" style={{ color: 'var(--lb-text)' }}>+27716145061</a>
             </li>
             <li className="contact-info-item reveal-text">
               <span className="contact-info-label">Office</span>

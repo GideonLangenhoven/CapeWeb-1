@@ -1,7 +1,6 @@
 import React from 'react';
 import { ExclamationTriangleIcon } from '@heroicons/react/24/outline';
 import Button from '../ui/Button';
-import './ErrorBoundary.css';
 
 /**
  * ErrorBoundary Component
@@ -78,7 +77,7 @@ class ErrorBoundary extends React.Component {
               We're sorry for the inconvenience. The application encountered an unexpected error.
             </p>
 
-            {process.env.NODE_ENV === 'development' && this.state.error && (
+            {import.meta.env.DEV && this.state.error && (
               <details className="error-boundary-details">
                 <summary>Error details (development only)</summary>
                 <pre className="error-boundary-stack">

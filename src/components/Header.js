@@ -1,12 +1,10 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import '../styles/Header.css';
 import SplitRevealLogo from './SplitRevealLogo';
 
 const navItems = [
+  { label: 'Home', to: '/' },
   { label: 'Services', to: '/services' },
-  { label: 'Gallery', to: '/gallery' },
-  { label: 'Learn', to: '/learn' },
   { label: 'Resources', to: '/resources' },
   { label: 'Contact', to: '/contact' }
 ];
